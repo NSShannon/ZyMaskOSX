@@ -1,0 +1,39 @@
+//
+//
+// OpcodeViewController.m
+// ZyMaskOSX
+//
+// Created by Shannon
+        
+
+#import "OpcodeViewController.h"
+
+@interface OpcodeViewController ()
+
+@end
+
+@implementation OpcodeViewController
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    self.opcodeTextView.delegate = self;
+}
+
+#pragma mark NSTextViewDelegate
+
+// TODO: maybe alert the user when an invalid input is given
+-(BOOL)textView:(NSTextView *)textView shouldChangeTextInRange:(NSRange)affectedCharRange replacementString:(NSString *)replacementString
+{
+    if (!replacementString)
+        return YES;
+    
+    NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789ABCDEFabcdef \n"];
+    NSCharacterSet *notAllowed = [allowed invertedSet];
+    
+    NSRange range = [replacementString rangeOfCharacterFromSet:notAllowed];
+    
+    return range.location == NSNotFound;
+}
+
+@end
