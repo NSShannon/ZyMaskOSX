@@ -2,7 +2,6 @@
 <document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24128"/>
-        <capability name="Combo buttons" minToolsVersion="14.0" minSystemVersion="13.0"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="System colors introduced in macOS 10.14" minToolsVersion="10.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -699,6 +698,8 @@
                         </connections>
                     </splitView>
                     <connections>
+                        <outlet property="opcodeSplitViewItem" destination="uvn-0F-r6G" id="4c3-Uk-fW6"/>
+                        <outlet property="resultSplitViewItem" destination="uD3-7y-dcK" id="zB2-gG-KIM"/>
                         <outlet property="splitView" destination="I6V-GT-rNe" id="7vb-2Y-f5v"/>
                         <segue destination="tIR-1V-yKM" kind="relationship" relationship="splitItems" id="GaU-LZ-dLE"/>
                         <segue destination="9zi-Wn-Wx2" kind="relationship" relationship="splitItems" id="nLx-EM-qIL"/>
@@ -712,23 +713,23 @@
         <scene sceneID="NFG-JW-hdX">
             <objects>
                 <viewController id="tIR-1V-yKM" customClass="OpcodeViewController" sceneMemberID="viewController">
-                    <stackView key="view" distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" id="Twd-0I-z2Y">
-                        <rect key="frame" x="0.0" y="0.0" width="450" height="307"/>
+                    <stackView key="view" distribution="fill" orientation="vertical" alignment="leading" spacing="10" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" id="Twd-0I-z2Y">
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="603"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <scrollView borderType="none" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" hasVerticalScroller="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I9h-jh-srT">
-                                <rect key="frame" x="0.0" y="64" width="240" height="243"/>
+                            <scrollView horizontalHuggingPriority="2" borderType="none" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" hasVerticalScroller="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I9h-jh-srT">
+                                <rect key="frame" x="0.0" y="105" width="450" height="498"/>
                                 <clipView key="contentView" drawsBackground="NO" id="svL-Uw-wOx">
-                                    <rect key="frame" x="0.0" y="0.0" width="240" height="243"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="450" height="498"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
                                         <textView wantsLayer="YES" importsGraphics="NO" richText="NO" verticallyResizable="YES" spellingCorrection="YES" smartInsertDelete="YES" id="iLf-NZ-EUa">
-                                            <rect key="frame" x="0.0" y="0.0" width="240" height="243"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="450" height="498"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                            <size key="minSize" width="240" height="243"/>
-                                            <size key="maxSize" width="240" height="10000000"/>
+                                            <size key="minSize" width="450" height="498"/>
+                                            <size key="maxSize" width="450" height="10000000"/>
                                             <connections>
                                                 <outlet property="delegate" destination="tIR-1V-yKM" id="767-Nj-ces"/>
                                             </connections>
@@ -744,24 +745,99 @@
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                             </scrollView>
-                            <comboButton horizontalHuggingPriority="240" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="center" title="Options" imageScaling="proportionallyDown" translatesAutoresizingMaskIntoConstraints="NO" id="t4w-fu-6j4">
-                                <rect key="frame" x="0.0" y="32" width="450" height="24"/>
-                                <menu key="menu" id="9jJ-xh-3fz">
-                                    <items>
-                                        <menuItem title="Item 1" id="Ar4-gZ-YdQ"/>
-                                        <menuItem title="Item 2" id="EEf-4o-jQ7"/>
-                                    </items>
-                                </menu>
-                            </comboButton>
-                            <button horizontalHuggingPriority="240" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="zkq-pJ-ea3">
-                                <rect key="frame" x="0.0" y="0.0" width="450" height="24"/>
-                                <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="ynL-mQ-bOo">
+                            <box horizontalHuggingPriority="249" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="xkr-yj-lPm">
+                                <rect key="frame" x="0.0" y="92" width="450" height="5"/>
+                            </box>
+                            <box horizontalHuggingPriority="242" title="Options" titlePosition="aboveTop" translatesAutoresizingMaskIntoConstraints="NO" id="GOm-4e-a3l">
+                                <rect key="frame" x="0.0" y="56" width="450" height="28"/>
+                                <view key="contentView" id="t8J-DH-jRd">
+                                    <rect key="frame" x="0.0" y="0.0" width="450" height="16"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <stackView distribution="fillEqually" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="duR-W5-ngh">
+                                            <rect key="frame" x="0.0" y="0.0" width="450" height="16"/>
+                                            <subviews>
+                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fed-6X-CBu">
+                                                    <rect key="frame" x="0.0" y="0.0" width="82" height="16"/>
+                                                    <buttonCell key="cell" type="check" title="SIB" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="SUi-NS-MbN">
+                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                        <font key="font" metaFont="system"/>
+                                                    </buttonCell>
+                                                </button>
+                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TtL-75-fOc">
+                                                    <rect key="frame" x="90" y="0.0" width="81" height="16"/>
+                                                    <buttonCell key="cell" type="check" title="MODRM" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="0f0-2A-pdP">
+                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                        <font key="font" metaFont="system"/>
+                                                    </buttonCell>
+                                                </button>
+                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="w7X-bh-tA2">
+                                                    <rect key="frame" x="179" y="0.0" width="92" height="16"/>
+                                                    <buttonCell key="cell" type="check" title="Immediates" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Iwk-DT-UVg">
+                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                        <font key="font" metaFont="system"/>
+                                                    </buttonCell>
+                                                </button>
+                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ZA6-wK-gaI">
+                                                    <rect key="frame" x="279" y="0.0" width="82" height="16"/>
+                                                    <buttonCell key="cell" type="check" title="REX" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="qbs-9N-cdr">
+                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                        <font key="font" metaFont="system"/>
+                                                    </buttonCell>
+                                                </button>
+                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="KMv-ce-Lgn">
+                                                    <rect key="frame" x="369" y="0.0" width="81" height="16"/>
+                                                    <buttonCell key="cell" type="check" title="VEX" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="dRS-ff-J6X">
+                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                        <font key="font" metaFont="system"/>
+                                                    </buttonCell>
+                                                </button>
+                                            </subviews>
+                                            <visibilityPriorities>
+                                                <integer value="1000"/>
+                                                <integer value="1000"/>
+                                                <integer value="1000"/>
+                                                <integer value="1000"/>
+                                                <integer value="1000"/>
+                                            </visibilityPriorities>
+                                            <customSpacing>
+                                                <real value="3.4028234663852886e+38"/>
+                                                <real value="3.4028234663852886e+38"/>
+                                                <real value="3.4028234663852886e+38"/>
+                                                <real value="3.4028234663852886e+38"/>
+                                                <real value="3.4028234663852886e+38"/>
+                                            </customSpacing>
+                                        </stackView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="trailing" secondItem="duR-W5-ngh" secondAttribute="trailing" id="8CG-2l-vXV"/>
+                                        <constraint firstItem="duR-W5-ngh" firstAttribute="top" secondItem="t8J-DH-jRd" secondAttribute="top" id="cpW-MZ-FEZ"/>
+                                        <constraint firstAttribute="bottom" secondItem="duR-W5-ngh" secondAttribute="bottom" id="mn0-1A-JZI"/>
+                                        <constraint firstItem="duR-W5-ngh" firstAttribute="leading" secondItem="t8J-DH-jRd" secondAttribute="leading" id="mzn-I1-9qf"/>
+                                    </constraints>
+                                </view>
+                            </box>
+                            <box focusRingType="exterior" horizontalHuggingPriority="248" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="fRF-qf-mWb">
+                                <rect key="frame" x="0.0" y="43" width="450" height="5"/>
+                            </box>
+                            <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="L2O-hC-Fs4">
+                                <rect key="frame" x="0.0" y="11" width="450" height="24"/>
+                                <buttonCell key="cell" type="push" title="Mask opcodes" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="B93-cS-RDI">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                 </buttonCell>
+                                <connections>
+                                    <action selector="maskOpcode:" target="tIR-1V-yKM" id="eye-79-bBi"/>
+                                </connections>
                             </button>
+                            <box horizontalHuggingPriority="1" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="kNz-Wb-4PL">
+                                <rect key="frame" x="0.0" y="-2" width="450" height="5"/>
+                            </box>
                         </subviews>
                         <visibilityPriorities>
+                            <integer value="1000"/>
+                            <integer value="1000"/>
+                            <integer value="1000"/>
                             <integer value="1000"/>
                             <integer value="1000"/>
                             <integer value="1000"/>
@@ -770,12 +846,18 @@
                             <real value="3.4028234663852886e+38"/>
                             <real value="3.4028234663852886e+38"/>
                             <real value="3.4028234663852886e+38"/>
+                            <real value="3.4028234663852886e+38"/>
+                            <real value="3.4028234663852886e+38"/>
+                            <real value="3.4028234663852886e+38"/>
                         </customSpacing>
                     </stackView>
+                    <connections>
+                        <outlet property="opcodeTextView" destination="iLf-NZ-EUa" id="Zci-1j-Exl"/>
+                    </connections>
                 </viewController>
                 <customObject id="SVb-XX-i6v" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="333" y="890"/>
+            <point key="canvasLocation" x="283" y="1020"/>
         </scene>
         <!--Result Split View Controller-->
         <scene sceneID="XNE-Wv-C23">
@@ -793,6 +875,8 @@
                         </connections>
                     </splitView>
                     <connections>
+                        <outlet property="resultOpcodesViewItem" destination="nBH-83-uph" id="Mhe-EZ-kO1"/>
+                        <outlet property="resultTableViewItem" destination="qcv-WI-Uk7" id="bqc-Gu-aVP"/>
                         <outlet property="splitView" destination="NqV-Cf-BHn" id="YE2-9A-wuw"/>
                         <segue destination="nrX-AO-WvT" kind="relationship" relationship="splitItems" id="gFZ-DL-Vvr"/>
                         <segue destination="Qbf-4u-xUJ" kind="relationship" relationship="splitItems" id="uKx-Go-Cfa"/>
@@ -806,14 +890,14 @@
         <scene sceneID="wZ4-5p-zPs">
             <objects>
                 <viewController id="nrX-AO-WvT" customClass="ResultTableViewController" sceneMemberID="viewController">
-                    <scrollView key="view" autohidesScrollers="YES" horizontalLineScroll="24" horizontalPageScroll="10" verticalLineScroll="24" verticalPageScroll="10" usesPredominantAxisScrolling="NO" id="tmY-z5-a24">
+                    <scrollView key="view" autohidesScrollers="YES" horizontalLineScroll="17" horizontalPageScroll="10" verticalLineScroll="17" verticalPageScroll="10" usesPredominantAxisScrolling="NO" id="tmY-z5-a24">
                         <rect key="frame" x="0.0" y="0.0" width="450" height="300"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <clipView key="contentView" id="sfC-el-oHg">
                             <rect key="frame" x="1" y="1" width="448" height="298"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveColumns="NO" rowHeight="24" rowSizeStyle="automatic" headerView="hOs-IJ-zbT" viewBased="YES" id="i2i-fT-WAB">
+                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveColumns="NO" rowSizeStyle="automatic" headerView="hOs-IJ-zbT" viewBased="YES" id="i2i-fT-WAB">
                                     <rect key="frame" x="0.0" y="0.0" width="448" height="270"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <size key="intercellSpacing" width="17" height="0.0"/>
@@ -821,7 +905,7 @@
                                     <tableViewGridLines key="gridStyleMask" vertical="YES"/>
                                     <color key="gridColor" name="separatorColor" catalog="System" colorSpace="catalog"/>
                                     <tableColumns>
-                                        <tableColumn identifier="AutomaticTableColumnIdentifier.0" width="120" minWidth="40" maxWidth="1000" id="tUq-Af-iGq">
+                                        <tableColumn identifier="OpcodeColumn" width="120" minWidth="40" maxWidth="1000" id="tUq-Af-iGq">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="center" title="opcode">
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
@@ -853,7 +937,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="146" minWidth="10" maxWidth="3.4028234663852886e+38" id="hym-YU-VeM">
+                                        <tableColumn identifier="InstructionColumn" width="146" minWidth="10" maxWidth="3.4028234663852886e+38" id="hym-YU-VeM">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="center" title="instruction">
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -885,7 +969,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="136" minWidth="10" maxWidth="3.4028234663852886e+38" id="M1M-8H-N83">
+                                        <tableColumn identifier="MaskedColumn" width="136" minWidth="10" maxWidth="3.4028234663852886e+38" id="M1M-8H-N83">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="center" title="result">
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -922,7 +1006,7 @@
                             </subviews>
                         </clipView>
                         <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="LNd-RT-wef">
-                            <rect key="frame" x="1" y="119" width="223" height="15"/>
+                            <rect key="frame" x="1" y="282" width="448" height="17"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
                         <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="VWQ-cJ-EVy">
@@ -934,6 +1018,9 @@
                             <autoresizingMask key="autoresizingMask"/>
                         </tableHeaderView>
                     </scrollView>
+                    <connections>
+                        <outlet property="tableView" destination="i2i-fT-WAB" id="d6U-7t-Xj2"/>
+                    </connections>
                 </viewController>
                 <customObject id="FYs-n8-bBJ" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>

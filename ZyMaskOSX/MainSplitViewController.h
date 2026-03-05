@@ -17,6 +17,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak) IBOutlet NSSplitViewItem *resultSplitViewItem;
 
 
+
+
 @property (nonatomic) BOOL isBarCollapsed;
 
 -(IBAction)hideOpcodeBar:(id)sender;

@@ -12,8 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface ResultSplitViewController : NSSplitViewController
 
-@property (weak) NSSplitViewItem *resultTable;
-@property (weak) NSSplitViewItem *resultOpcodes;
+@property (weak) IBOutlet NSSplitViewItem *resultTableViewItem;
+@property (weak) IBOutlet NSSplitViewItem *resultOpcodesViewItem;
 
 @end
 

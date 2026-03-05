@@ -36,4 +36,10 @@
     return range.location == NSNotFound;
 }
 
+-(void)maskOpcode:(id)sender
+{
+    //NSLog(@"got: %@", self.opcodeTextView.string );
+    [self.delegate didReceiveOpcodeString:self.opcodeTextView.string options:OpcodeMaskOptionsNone];
+}
+
 @end
