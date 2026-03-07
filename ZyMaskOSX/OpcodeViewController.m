@@ -39,7 +39,34 @@
 -(void)maskOpcode:(id)sender
 {
     //NSLog(@"got: %@", self.opcodeTextView.string );
-    [self.delegate didReceiveOpcodeString:self.opcodeTextView.string options:OpcodeMaskOptionsNone];
+    
+    OpcodeMaskOptions options = OpcodeMaskOptionsNone;
+    
+    if(self.sibCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionSIB;
+    
+    if(self.modrmCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionMODRM;
+
+    if(self.immCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionImm;
+    
+    if(self.rexCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionREX;
+    
+    if(self.vexCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionVEX;
+    
+    if(options == OpcodeMaskOptionsNone)
+    {
+        NSAlert *alert = [[NSAlert alloc] init];
+        alert.messageText = @"You must select at least one mask!";
+        
+        [alert runModal];
+        return;
+    }
+    
+    [self.delegate didReceiveOpcodeString:self.opcodeTextView.string options:options];
 }
 
 @end

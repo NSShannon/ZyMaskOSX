@@ -62,12 +62,7 @@
 {
     self.ogOpcodes = opcodes;
     [self.tableView reloadData];
-    
-    NSLog(@"tableView: %@", self.tableView);
-    NSLog(@"dataSource: %@", self.tableView.dataSource);
-    
 }
-
 
 
 @end

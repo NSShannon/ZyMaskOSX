@@ -852,7 +852,12 @@
                         </customSpacing>
                     </stackView>
                     <connections>
+                        <outlet property="immCheckBox" destination="w7X-bh-tA2" id="xSf-Qr-Lxl"/>
+                        <outlet property="modrmCheckBox" destination="TtL-75-fOc" id="biW-Ff-B35"/>
                         <outlet property="opcodeTextView" destination="iLf-NZ-EUa" id="Zci-1j-Exl"/>
+                        <outlet property="rexCheckBox" destination="ZA6-wK-gaI" id="JEL-xZ-S6W"/>
+                        <outlet property="sibCheckBox" destination="fed-6X-CBu" id="aXs-Qa-oc1"/>
+                        <outlet property="vexCheckBox" destination="KMv-ce-Lgn" id="vJH-Uh-0eH"/>
                     </connections>
                 </viewController>
                 <customObject id="SVb-XX-i6v" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
@@ -924,7 +929,7 @@
                                                         <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="btJ-dw-obL">
                                                             <rect key="frame" x="0.0" y="4" width="118" height="16"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="A7A-bb-hzD">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="A7A-bb-hzD">
                                                                 <font key="font" usesAppearanceFont="YES"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -956,7 +961,7 @@
                                                         <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SJy-lM-Vzd">
                                                             <rect key="frame" x="0.0" y="0.0" width="146" height="16"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="bfq-PA-nGG">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="bfq-PA-nGG">
                                                                 <font key="font" usesAppearanceFont="YES"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
