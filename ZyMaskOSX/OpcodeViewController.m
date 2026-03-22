@@ -7,6 +7,7 @@
         
 
 #import "OpcodeViewController.h"
+#import "ZyMaskBridge.h"
 
 @interface OpcodeViewController ()
 
@@ -23,6 +24,7 @@
 #pragma mark NSTextViewDelegate
 
 // TODO: maybe alert the user when an invalid input is given
+// TODO: accept CSV i.e  0x67, 0x8b, 0x43, 0x10, 
 -(BOOL)textView:(NSTextView *)textView shouldChangeTextInRange:(NSRange)affectedCharRange replacementString:(NSString *)replacementString
 {
     if (!replacementString)
@@ -66,7 +68,15 @@
         return;
     }
     
+    NSError *error = nil;
+    NSArray<NSString *> *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, &error);
+    //
     [self.delegate didReceiveOpcodeString:self.opcodeTextView.string options:options];
 }
+
+
+#pragma mark Private Helpers
+
+
 
 @end

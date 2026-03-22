@@ -1,0 +1,114 @@
+//
+//
+// ZyMask.cpp
+// ZyMaskOSX
+//
+// Created by Shannon
+        
+
+#include "ZyMask.hpp"
+#include <format>
+
+namespace
+{
+
+    // can't use std::span<bool>
+    std::string FormatBytes( std::span<const ZyanU8> bytes, const std::vector<bool>& mask )
+    {
+        if (bytes.empty())
+            return {};
+
+        std::string result;
+        result.reserve( bytes.size() * 3 );
+
+        bool use_mask = !mask.empty();
+
+        for ( size_t i = 0; i < bytes.size(); ++i )
+        {
+            if ( use_mask && i < mask.size() && mask[i] )
+                result.append("?? ");
+            else
+                std::format_to( std::back_inserter(result), "{:02X} ", bytes[i] );
+            
+        }
+
+        if ( !result.empty() )
+            result.pop_back();
+
+        return result;
+    }
+
+    std::string GetMaskedOpsForInstruction( const ZydisDisassembledInstruction& instr,
+    std::span<const ZyanU8> raw_bytes,
+    bool mask_modrm, bool mask_sib )
+    {
+        const ZyanU8 length = instr.info.length;
+        std::vector<bool> byte_mask( length, false );
+        constexpr int modrm_size = 8;
+        constexpr int sib_size = 8;
+        constexpr int byte_size = 8;
+
+        auto mark_range = [&]( const auto offset, const auto size_bits )
+        {
+            if ( size_bits == 0 ) return;
+            ZyanU8 size_bytes = size_bits / byte_size;
+            for ( ZyanUSize i = 0; i < size_bytes; ++i )
+                byte_mask[offset + i] = true;
+        };
+
+        if ( mask_sib && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_SIB ) )
+            mark_range( instr.info.raw.sib.offset, sib_size );
+
+        if ( mask_modrm && (instr.info.attributes & ZYDIS_ATTRIB_HAS_MODRM ) )
+            mark_range( instr.info.raw.modrm.offset, modrm_size );
+        
+        mark_range( instr.info.raw.disp.offset, instr.info.raw.disp.size) ;
+
+        for ( const auto& imm : instr.info.raw.imm )
+            mark_range( imm.offset, imm.size );
+
+        return FormatBytes( raw_bytes, byte_mask );
+    }
+
+}
+
+
+std::vector<zymask::InstructionInfo> zymask::GetZymaskInstructions( std::span<const ZyanU8> raw_bytes, bool mask_modrm, bool mask_sib )
+{
+    ZydisDisassembledInstruction cur_instruction;
+    ZyanUSize offset = 0;
+    std::vector<zymask::InstructionInfo> instructions;
+
+    while ( ZYAN_SUCCESS( ZydisDisassembleIntel(
+        ZYDIS_MACHINE_MODE_LONG_64,
+        0, // runtime address
+        raw_bytes.data() + offset,
+        raw_bytes.size() - offset,
+        &cur_instruction
+    ) ) )
+    {
+        zymask::InstructionInfo cur_info;
+        
+        const auto bytes = raw_bytes.subspan( offset, cur_instruction.info.length );
+        std::string hex_string;
+
+        hex_string.reserve( bytes.size() * 3 );
+        
+        for( auto i = 0; i < bytes.size(); ++i )
+            hex_string += std::format( "{:02X} ", bytes[i] );
+    
+        hex_string.pop_back();
+        auto masked_opcodes = GetMaskedOpsForInstruction( cur_instruction, raw_bytes.subspan(offset, cur_instruction.info.length), mask_modrm, mask_sib );
+
+        instructions.push_back({
+            .mnemonic = std::string( cur_instruction.text ),
+            .opcodes = std::move( hex_string ),
+            .masked_opcodes = std::move( masked_opcodes )
+
+        });
+        offset += cur_instruction.info.length;
+    }
+
+    return instructions;
+}
+
