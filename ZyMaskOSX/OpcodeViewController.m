@@ -69,7 +69,9 @@
     }
     
     NSError *error = nil;
-    NSArray<NSString *> *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, &error);
+    //NSArray<NSString *> *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, &error);
+    NSArray<ZyInstructionInfo *>  *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, options, &error);
+    
     //
     [self.delegate didReceiveOpcodeString:self.opcodeTextView.string options:options];
 }

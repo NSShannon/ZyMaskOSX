@@ -10,6 +10,10 @@
 #include "ZyMask.hpp"
 
 
+@implementation ZyInstructionInfo
+@end
+
+
 
 static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes, NSError **error)
 {
@@ -83,11 +87,6 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
 }
 
 
-
-
-
-
-
 NSArray<NSString *> *ZyMaskInstructionsFromHexString(NSString *input, NSError **error)
 {
     std::vector<ZyanU8> bytes;
@@ -114,3 +113,33 @@ NSArray<NSString *> *ZyMaskInstructionsFromHexString(NSString *input, NSError **
     return results;
 }
 
+
+NSArray<ZyInstructionInfo *> *ZyMaskInstructionsFromHexString(NSString *input, OpcodeMaskOptions options, NSError **error)
+{
+    std::vector<ZyanU8> bytes;
+    
+    if( !ParseHexStringToBytes(input, bytes, error) )
+        return nil;
+    
+    BOOL modrm = ( options & OpcodeMaskOptionMODRM ) != 0;
+    BOOL sib = ( options & OpcodeMaskOptionSIB ) != 0;
+    
+    // TODO: std::span implicit conversion here? might be a problem
+    // maybe i should construct std::span here instead
+    auto instructions = zymask::GetZymaskInstructions(bytes, modrm, sib);
+    
+    
+    NSMutableArray<ZyInstructionInfo *> *results = [NSMutableArray array];
+    
+    for (const auto& instr : instructions)
+    {
+        ZyInstructionInfo *obj = [ZyInstructionInfo new];
+        obj.mnemonic = [NSString stringWithUTF8String: instr.mnemonic.c_str()];
+        obj.opcodes = [NSString stringWithUTF8String: instr.opcodes.c_str()];
+        obj.maskedOpcodes = [NSString stringWithUTF8String: instr.masked_opcodes.c_str()];
+        
+        [results addObject: obj];
+    }
+    
+    return results;
+}

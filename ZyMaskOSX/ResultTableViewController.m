@@ -20,13 +20,13 @@
     // Do view setup here.
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
-    self.ogOpcodes = @"";
+    self.instructions = @[];
 }
 
 #pragma mark NSDataSource
 -(NSInteger)numberOfRowsInTableView:(NSTableView *)tableView
 {
-    return 1;
+    return self.instructions.count;
 }
 
 #pragma mark NSTableViewDelegate
@@ -36,20 +36,21 @@
     
     NSTableCellView *cellView = [tableView makeViewWithIdentifier:identifier owner:self];
     
-    NSString *rowData = self.ogOpcodes;
+    //NSString *rowData = self.ogOpcodes;
+    ZyInstructionInfo *info = self.instructions[row];
     
     // TODO: use a map instead
     if([identifier isEqualToString:@"OpcodeColumn"])
     {
-        cellView.textField.stringValue = rowData;
+        cellView.textField.stringValue = info.opcodes;
     }
     else if([identifier isEqualToString:@"InstructionColumn"])
     {
-        cellView.textField.stringValue = rowData;
+        cellView.textField.stringValue = info.mnemonic;
     }
     else if([identifier isEqualToString:@"MaskedColumn"])
     {
-        cellView.textField.stringValue = rowData;
+        cellView.textField.stringValue = info.maskedOpcodes;
     }
     
     return cellView;
@@ -60,7 +61,17 @@
 
 - (void)didReceiveOpcodeString:(nonnull NSString *)opcodes options:(OpcodeMaskOptions)options
 {
-    self.ogOpcodes = opcodes;
+    //self.ogOpcodes = opcodes;
+    NSError *error = nil;
+    NSArray<ZyInstructionInfo *> *results = ZyMaskInstructionsFromHexString( opcodes, options, &error );
+    
+    if ( results == nil )
+    {
+        // oh boy...
+    }
+    
+    self.instructions = results;
+    
     [self.tableView reloadData];
 }
 
