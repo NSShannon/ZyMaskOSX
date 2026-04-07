@@ -91,47 +91,38 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
     return YES;
 }
 
-
-NSArray<NSString *> *ZyMaskInstructionsFromHexString(NSString *input, NSError **error)
+// simple converter from objc to cpp
+static zymask::MaskOptions GetMaskOptions(OpcodeMaskOptions options)
 {
-    std::vector<ZyanU8> bytes;
+    zymask::MaskOptions result = zymask::MaskOptions::None;
+    if (options & OpcodeMaskOptionSIB)
+        result = result | zymask::MaskOptions::SIB;
+    if (options & OpcodeMaskOptionMODRM)
+        result = result | zymask::MaskOptions::ModRM;
+    if (options & OpcodeMaskOptionImm)
+        result = result | zymask::MaskOptions::Imm;
+    if (options & OpcodeMaskOptionDisp)
+        result = result | zymask::MaskOptions::Disp;
+    if (options & OpcodeMaskOptionREX)
+        result = result | zymask::MaskOptions::REX;
+    if (options & OpcodeMaskOptionVEX)
+        result = result | zymask::MaskOptions::VEX;
     
-    // parse hex
-    if(!ParseHexStringToBytes(input, bytes, error))
-    {
-        return nil;
-    }
-    
-    
-    //[input stringByReplacingOccurrencesOfString:@" " withString:@""];
-    
-
-    auto instructions = zymask::GetZymaskInstructions(bytes);
-    
-    NSMutableArray *results = [NSMutableArray array];
-    
-    for(const auto& instr : instructions)
-    {
-        [results addObject:[NSString stringWithUTF8String: instr.masked_opcodes.c_str()]];
-    }
-    
-    return results;
+    return result;
 }
 
 
+#pragma mark PUBLIC
 NSArray<ZyInstructionInfo *> *ZyMaskInstructionsFromHexString(NSString *input, OpcodeMaskOptions options, NSError **error)
 {
     std::vector<ZyanU8> bytes;
     
     if( !ParseHexStringToBytes(input, bytes, error) )
         return nil;
-    
-    BOOL modrm = ( options & OpcodeMaskOptionMODRM ) != 0;
-    BOOL sib = ( options & OpcodeMaskOptionSIB ) != 0;
-    
+        
     // TODO: std::span implicit conversion here? might be a problem
     // maybe i should construct std::span here instead
-    auto instructions = zymask::GetZymaskInstructions(bytes, modrm, sib);
+    auto instructions = zymask::GetZymaskInstructions(bytes, GetMaskOptions(options));
     
     
     NSMutableArray<ZyInstructionInfo *> *results = [NSMutableArray array];

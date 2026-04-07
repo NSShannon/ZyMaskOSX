@@ -714,11 +714,11 @@
             <objects>
                 <viewController id="tIR-1V-yKM" customClass="OpcodeViewController" sceneMemberID="viewController">
                     <stackView key="view" distribution="fill" orientation="vertical" alignment="leading" spacing="10" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" id="Twd-0I-z2Y">
-                        <rect key="frame" x="0.0" y="0.0" width="450" height="603"/>
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="627"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <scrollView horizontalHuggingPriority="2" borderType="none" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" hasVerticalScroller="NO" translatesAutoresizingMaskIntoConstraints="NO" id="I9h-jh-srT">
-                                <rect key="frame" x="0.0" y="105" width="450" height="498"/>
+                                <rect key="frame" x="0.0" y="129" width="450" height="498"/>
                                 <clipView key="contentView" drawsBackground="NO" id="svL-Uw-wOx">
                                     <rect key="frame" x="0.0" y="0.0" width="450" height="498"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -746,74 +746,141 @@
                                 </scroller>
                             </scrollView>
                             <box horizontalHuggingPriority="249" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="xkr-yj-lPm">
-                                <rect key="frame" x="0.0" y="92" width="450" height="5"/>
+                                <rect key="frame" x="0.0" y="116" width="450" height="5"/>
                             </box>
                             <box horizontalHuggingPriority="242" title="Options" titlePosition="aboveTop" translatesAutoresizingMaskIntoConstraints="NO" id="GOm-4e-a3l">
-                                <rect key="frame" x="0.0" y="56" width="450" height="28"/>
+                                <rect key="frame" x="0.0" y="56" width="450" height="52"/>
                                 <view key="contentView" id="t8J-DH-jRd">
-                                    <rect key="frame" x="0.0" y="0.0" width="450" height="16"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="450" height="40"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <stackView distribution="fillEqually" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="duR-W5-ngh">
-                                            <rect key="frame" x="0.0" y="0.0" width="450" height="16"/>
+                                        <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cgC-gS-P46">
+                                            <rect key="frame" x="0.0" y="0.0" width="450" height="40"/>
                                             <subviews>
-                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fed-6X-CBu">
-                                                    <rect key="frame" x="0.0" y="0.0" width="82" height="16"/>
-                                                    <buttonCell key="cell" type="check" title="SIB" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="SUi-NS-MbN">
-                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                        <font key="font" metaFont="system"/>
-                                                    </buttonCell>
-                                                </button>
-                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TtL-75-fOc">
-                                                    <rect key="frame" x="90" y="0.0" width="81" height="16"/>
-                                                    <buttonCell key="cell" type="check" title="MODRM" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="0f0-2A-pdP">
-                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                        <font key="font" metaFont="system"/>
-                                                    </buttonCell>
-                                                </button>
-                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="w7X-bh-tA2">
-                                                    <rect key="frame" x="179" y="0.0" width="92" height="16"/>
-                                                    <buttonCell key="cell" type="check" title="Immediates" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Iwk-DT-UVg">
-                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                        <font key="font" metaFont="system"/>
-                                                    </buttonCell>
-                                                </button>
-                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ZA6-wK-gaI">
-                                                    <rect key="frame" x="279" y="0.0" width="82" height="16"/>
-                                                    <buttonCell key="cell" type="check" title="REX" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="qbs-9N-cdr">
-                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                        <font key="font" metaFont="system"/>
-                                                    </buttonCell>
-                                                </button>
-                                                <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="KMv-ce-Lgn">
-                                                    <rect key="frame" x="369" y="0.0" width="81" height="16"/>
-                                                    <buttonCell key="cell" type="check" title="VEX" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="dRS-ff-J6X">
-                                                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                        <font key="font" metaFont="system"/>
-                                                    </buttonCell>
-                                                </button>
+                                                <stackView distribution="fillEqually" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="duR-W5-ngh">
+                                                    <rect key="frame" x="0.0" y="24" width="450" height="16"/>
+                                                    <subviews>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fed-6X-CBu">
+                                                            <rect key="frame" x="0.0" y="0.0" width="82" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="SIB" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="SUi-NS-MbN">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TtL-75-fOc">
+                                                            <rect key="frame" x="90" y="0.0" width="81" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="MODRM" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="0f0-2A-pdP">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="w7X-bh-tA2">
+                                                            <rect key="frame" x="179" y="0.0" width="92" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="Immediates" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Iwk-DT-UVg">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ZA6-wK-gaI">
+                                                            <rect key="frame" x="279" y="0.0" width="82" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="REX" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="qbs-9N-cdr">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="KMv-ce-Lgn">
+                                                            <rect key="frame" x="369" y="0.0" width="81" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="VEX" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="dRS-ff-J6X">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                    </subviews>
+                                                    <visibilityPriorities>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                    </visibilityPriorities>
+                                                    <customSpacing>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                    </customSpacing>
+                                                </stackView>
+                                                <stackView distribution="fillEqually" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="tlX-Wa-9n9">
+                                                    <rect key="frame" x="0.0" y="0.0" width="450" height="16"/>
+                                                    <subviews>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="HJC-rj-B9g">
+                                                            <rect key="frame" x="0.0" y="0.0" width="105" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="Displacement" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="eu2-si-PCt">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6AC-P9-iO3">
+                                                            <rect key="frame" x="113" y="0.0" width="78" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="IDK" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="KyN-EY-lMt">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cZ0-Mh-R6w">
+                                                            <rect key="frame" x="199" y="0.0" width="79" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="IDK" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="7xz-k1-yKa">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8SS-qL-Kwk">
+                                                            <rect key="frame" x="286" y="0.0" width="78" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="IDK" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="xC5-to-D7d">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                        <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="l13-g0-DSM">
+                                                            <rect key="frame" x="372" y="0.0" width="78" height="16"/>
+                                                            <buttonCell key="cell" type="check" title="IDK" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="UEC-m9-zsx">
+                                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                                <font key="font" metaFont="system"/>
+                                                            </buttonCell>
+                                                        </button>
+                                                    </subviews>
+                                                    <visibilityPriorities>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                        <integer value="1000"/>
+                                                    </visibilityPriorities>
+                                                    <customSpacing>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                        <real value="3.4028234663852886e+38"/>
+                                                    </customSpacing>
+                                                </stackView>
                                             </subviews>
                                             <visibilityPriorities>
-                                                <integer value="1000"/>
-                                                <integer value="1000"/>
-                                                <integer value="1000"/>
                                                 <integer value="1000"/>
                                                 <integer value="1000"/>
                                             </visibilityPriorities>
                                             <customSpacing>
                                                 <real value="3.4028234663852886e+38"/>
                                                 <real value="3.4028234663852886e+38"/>
-                                                <real value="3.4028234663852886e+38"/>
-                                                <real value="3.4028234663852886e+38"/>
-                                                <real value="3.4028234663852886e+38"/>
                                             </customSpacing>
                                         </stackView>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstAttribute="trailing" secondItem="duR-W5-ngh" secondAttribute="trailing" id="8CG-2l-vXV"/>
-                                        <constraint firstItem="duR-W5-ngh" firstAttribute="top" secondItem="t8J-DH-jRd" secondAttribute="top" id="cpW-MZ-FEZ"/>
-                                        <constraint firstAttribute="bottom" secondItem="duR-W5-ngh" secondAttribute="bottom" id="mn0-1A-JZI"/>
-                                        <constraint firstItem="duR-W5-ngh" firstAttribute="leading" secondItem="t8J-DH-jRd" secondAttribute="leading" id="mzn-I1-9qf"/>
+                                        <constraint firstItem="cgC-gS-P46" firstAttribute="leading" secondItem="t8J-DH-jRd" secondAttribute="leading" id="EZ7-Gu-ZiQ"/>
+                                        <constraint firstAttribute="bottom" secondItem="cgC-gS-P46" secondAttribute="bottom" id="a7P-AX-dyz"/>
+                                        <constraint firstAttribute="trailing" secondItem="cgC-gS-P46" secondAttribute="trailing" id="iOK-IV-jMG"/>
+                                        <constraint firstItem="cgC-gS-P46" firstAttribute="top" secondItem="t8J-DH-jRd" secondAttribute="top" id="vJa-GC-uey"/>
                                     </constraints>
                                 </view>
                             </box>
@@ -852,6 +919,7 @@
                         </customSpacing>
                     </stackView>
                     <connections>
+                        <outlet property="dispCheckBox" destination="HJC-rj-B9g" id="CCh-yU-QwP"/>
                         <outlet property="immCheckBox" destination="w7X-bh-tA2" id="xSf-Qr-Lxl"/>
                         <outlet property="modrmCheckBox" destination="TtL-75-fOc" id="biW-Ff-B35"/>
                         <outlet property="opcodeTextView" destination="iLf-NZ-EUa" id="Zci-1j-Exl"/>
@@ -862,7 +930,7 @@
                 </viewController>
                 <customObject id="SVb-XX-i6v" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="283" y="1020"/>
+            <point key="canvasLocation" x="283" y="1019.5"/>
         </scene>
         <!--Result Split View Controller-->
         <scene sceneID="XNE-Wv-C23">

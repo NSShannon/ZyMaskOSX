@@ -22,7 +22,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-//FOUNDATION_EXPORT NSArray<NSString *> *ZyMaskInstructionsFromHexString(NSString *input, NSError **error);
 
 FOUNDATION_EXPORT NSArray<ZyInstructionInfo *> * _Nullable ZyMaskInstructionsFromHexString(NSString *input, OpcodeMaskOptions options, NSError **error);
 

@@ -39,9 +39,9 @@ namespace
     }
 
     std::string GetMaskedOpsForInstruction( const ZydisDisassembledInstruction& instr,
-    std::span<const ZyanU8> raw_bytes,
-    bool mask_modrm, bool mask_sib )
+                                           std::span<const ZyanU8> raw_bytes, zymask::MaskOptions opts )
     {
+        using namespace zymask;
         const ZyanU8 length = instr.info.length;
         std::vector<bool> byte_mask( length, false );
         constexpr int modrm_size = 8;
@@ -56,16 +56,22 @@ namespace
                 byte_mask[offset + i] = true;
         };
 
-        if ( mask_sib && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_SIB ) )
+        if ( HasFlag( opts, MaskOptions::SIB ) && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_SIB ) )
             mark_range( instr.info.raw.sib.offset, sib_size );
 
-        if ( mask_modrm && (instr.info.attributes & ZYDIS_ATTRIB_HAS_MODRM ) )
+        if ( HasFlag( opts, MaskOptions::ModRM ) && (instr.info.attributes & ZYDIS_ATTRIB_HAS_MODRM ) )
             mark_range( instr.info.raw.modrm.offset, modrm_size );
         
-        mark_range( instr.info.raw.disp.offset, instr.info.raw.disp.size) ;
+        
+        if ( HasFlag( opts, MaskOptions::Disp ) )
+            mark_range( instr.info.raw.disp.offset, instr.info.raw.disp.size );
 
-        for ( const auto& imm : instr.info.raw.imm )
-            mark_range( imm.offset, imm.size );
+        if ( HasFlag( opts, MaskOptions::Imm ) )
+        {
+            for ( const auto& imm : instr.info.raw.imm )
+                mark_range( imm.offset, imm.size );
+        }
+
 
         return FormatBytes( raw_bytes, byte_mask );
     }
@@ -73,7 +79,7 @@ namespace
 }
 
 
-std::vector<zymask::InstructionInfo> zymask::GetZymaskInstructions( std::span<const ZyanU8> raw_bytes, bool mask_modrm, bool mask_sib )
+std::vector<zymask::InstructionInfo> zymask::GetZymaskInstructions( std::span<const ZyanU8> raw_bytes, MaskOptions opts )
 {
     ZydisDisassembledInstruction cur_instruction;
     ZyanUSize offset = 0;
@@ -98,7 +104,7 @@ std::vector<zymask::InstructionInfo> zymask::GetZymaskInstructions( std::span<co
             hex_string += std::format( "{:02X} ", bytes[i] );
     
         hex_string.pop_back();
-        auto masked_opcodes = GetMaskedOpsForInstruction( cur_instruction, raw_bytes.subspan(offset, cur_instruction.info.length), mask_modrm, mask_sib );
+        auto masked_opcodes = GetMaskedOpsForInstruction( cur_instruction, raw_bytes.subspan(offset, cur_instruction.info.length), opts );
 
         instructions.push_back({
             .mnemonic = std::string( cur_instruction.text ),

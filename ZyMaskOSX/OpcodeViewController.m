@@ -53,11 +53,16 @@
     if(self.immCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionImm;
     
+    if(self.dispCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionDisp;
+    
     if(self.rexCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionREX;
     
     if(self.vexCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionVEX;
+    
+
     
     if(options == OpcodeMaskOptionsNone)
     {

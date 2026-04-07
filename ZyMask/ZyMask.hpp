@@ -23,7 +23,35 @@ namespace zymask
         std::string masked_opcodes;
     };
 
-    std::vector<InstructionInfo> GetZymaskInstructions( std::span<const ZyanU8> raw_bytes, bool mask_modrm = false, bool mask_sib = true );
+    enum class MaskOptions : uint32_t
+    {
+        None  = 0,
+        SIB   = 1 << 0,
+        ModRM = 1 << 1,
+        Imm   = 1 << 2,
+        Disp  = 1 << 3,
+        REX   = 1 << 4,
+        VEX   = 1 << 5,
+    };
+
+    inline MaskOptions operator|( MaskOptions a, MaskOptions b )
+    {
+        return static_cast<MaskOptions>(static_cast<uint32_t>( a ) | static_cast<uint32_t>( b ) );
+    }
+
+    inline MaskOptions operator&( MaskOptions a, MaskOptions b )
+    {
+        return static_cast<MaskOptions>(static_cast<uint32_t>( a ) & static_cast<uint32_t>( b ) );
+    }
+
+    inline bool HasFlag( MaskOptions opts, MaskOptions flag )
+    {
+        return ( opts & flag ) != MaskOptions::None;
+    }
+
+
+    std::vector<InstructionInfo> GetZymaskInstructions( std::span<const ZyanU8> raw_bytes,
+                                                       MaskOptions opts = MaskOptions::None );
 }
 
 
