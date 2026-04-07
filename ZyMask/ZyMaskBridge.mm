@@ -38,7 +38,8 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
         if(token.length == 0)
             continue;
         
-        if(token.length != 2)
+        // allow both "9090" and "90 90"
+        if(token.length % 2 != 0)
         {
             if(error)
             {
@@ -50,25 +51,29 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
             return NO;
         }
         
-        unsigned int value = 0;
-        NSScanner *scanner = [NSScanner scannerWithString:token];
-        
-        if(![scanner scanHexInt: &value])
+        for(NSUInteger i = 0; i < token.length; i += 2)
         {
-            if (error)
+            NSString *pair = [token substringWithRange:NSMakeRange(i, 2)];
+            unsigned int value = 0;
+            NSScanner *scanner = [NSScanner scannerWithString:pair];
+            
+            if(![scanner scanHexInt:&value] || ![scanner isAtEnd])
             {
-                *error = [NSError errorWithDomain:@"ZyMaskErrorDomain"
-                        code:1337
-                        userInfo:@{
-                    NSLocalizedDescriptionKey:
-                        [NSString stringWithFormat:@"Failed to format token %@", token]
-                }];
+                if(error)
+                {
+                    *error = [NSError errorWithDomain:@"ZyMaskErrorDomain"
+                            code:1337
+                            userInfo:@{
+                        NSLocalizedDescriptionKey:
+                            [NSString stringWithFormat:@"Failed to parse hex byte %@", pair]
+                    }];
+                }
+                
+                return NO;
             }
             
-            return NO;
+            outBytes.push_back(static_cast<ZyanU8>(value));
         }
-        
-        outBytes.push_back(static_cast<ZyanU8>(value));
     }
     
     if(outBytes.empty())
