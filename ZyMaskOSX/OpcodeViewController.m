@@ -49,7 +49,7 @@
     
     if(self.modrmCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionMODRM;
-
+    
     if(self.immCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionImm;
     
@@ -69,11 +69,9 @@
     }
     
     NSError *error = nil;
-    //NSArray<NSString *> *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, &error);
+
     NSArray<ZyInstructionInfo *>  *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, options, &error);
-    
-    //
-    [self.delegate didReceiveOpcodeString:self.opcodeTextView.string options:options];
+    [self.delegate didReceiveInstructions: results];
 }
 
 

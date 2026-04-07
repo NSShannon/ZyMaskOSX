@@ -7,13 +7,14 @@
         
 
 #import <Foundation/Foundation.h>
-#import "Constants.h"
+
+@class ZyInstructionInfo;
 
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol OpcodeInputDelegate <NSObject>
 
--(void)didReceiveOpcodeString:(NSString *)opcodes options:(OpcodeMaskOptions)options;
+-(void)didReceiveInstructions:(NSArray<ZyInstructionInfo*> *)instructions;
 
 @end
 

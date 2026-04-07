@@ -59,21 +59,27 @@
 
 #pragma mark OpcodeInputDelegate
 
-- (void)didReceiveOpcodeString:(nonnull NSString *)opcodes options:(OpcodeMaskOptions)options
+//- (void)didReceiveOpcodeString:(nonnull NSString *)opcodes options:(OpcodeMaskOptions)options
+//{
+//    //self.ogOpcodes = opcodes;
+//    NSError *error = nil;
+//    NSArray<ZyInstructionInfo *> *results = ZyMaskInstructionsFromHexString( opcodes, options, &error );
+//    
+//    if ( results == nil )
+//    {
+//        // oh boy...
+//    }
+//    
+//    self.instructions = results;
+//    
+//    [self.tableView reloadData];
+//}
+
+-(void)didReceiveInstructions:(NSArray<ZyInstructionInfo *> *)instructions
 {
-    //self.ogOpcodes = opcodes;
-    NSError *error = nil;
-    NSArray<ZyInstructionInfo *> *results = ZyMaskInstructionsFromHexString( opcodes, options, &error );
     
-    if ( results == nil )
-    {
-        // oh boy...
-    }
-    
-    self.instructions = results;
-    
+    self.instructions = instructions;
     [self.tableView reloadData];
 }
-
 
 @end
