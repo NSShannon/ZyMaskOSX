@@ -22,4 +22,12 @@ typedef NS_OPTIONS(NSUInteger, OpcodeMaskOptions)
     //OpcodeMaskOptionEVEX        = 1 << 6,
 };
 
+typedef NS_ENUM(NSUInteger, ExportFormatOptions)
+{
+    ExportFormatOptionsHexUnspaced,
+    ExportFormatOptionsHexSpaced,
+    ExportFormatOptionsCArrayHex,
+    ExportFormatOptionsCArrayDecimal
+};
+
 #endif /* Constants_h */
