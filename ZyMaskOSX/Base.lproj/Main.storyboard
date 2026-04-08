@@ -1146,6 +1146,7 @@
                                                     <menuItem title="hex string (spaced)" tag="1" id="Aot-CN-5HV"/>
                                                     <menuItem title="C unsigned char array (hex)" tag="2" id="Svi-gt-qqp"/>
                                                     <menuItem title="C unsigned char array (decimal)" tag="3" id="3SJ-fA-lfL"/>
+                                                    <menuItem title="python bytes literal" tag="4" id="ClP-wV-DcK" userLabel="python bytes literal"/>
                                                 </items>
                                             </menu>
                                         </popUpButtonCell>

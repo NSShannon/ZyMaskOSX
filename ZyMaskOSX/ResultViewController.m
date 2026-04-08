@@ -75,7 +75,10 @@
     NSMutableArray<NSString *> *hexTokens = [NSMutableArray arrayWithCapacity: tokens.count];
     for (NSString *token in tokens)
     {
-        [hexTokens addObject:[NSString stringWithFormat: @"0x%@", token]];
+        if([token isEqualToString:@"??"])
+            [hexTokens addObject:@"0xCC"];
+        else
+            [hexTokens addObject:[NSString stringWithFormat: @"0x%@", token]];
     }
 
     NSString *joined = [hexTokens componentsJoinedByString: @", "];
@@ -96,7 +99,7 @@
         if ([scanner scanHexInt:&value] && scanner.isAtEnd)
             [decimalTokens addObject:[NSString stringWithFormat: @"%u", value]];
         else
-            [decimalTokens addObject:@"??"];
+            [decimalTokens addObject:@"204"];
     }
 
     NSString *joined = [decimalTokens componentsJoinedByString: @", "];
@@ -105,6 +108,22 @@
     [output appendString:@"\n"];
     [output appendString:@"};"];
     return output;
+}
+
+-(NSString *)formatttedPythonBytesFromTokens:(NSArray<NSString *> *)tokens
+{
+    NSMutableArray<NSString *> *byteTokens = [NSMutableArray arrayWithCapacity:tokens.count];
+    
+    for(NSString *token in tokens)
+    {
+        if ([token isEqualToString: @"??"])
+            [byteTokens addObject: @"\\xCC"];
+        else
+            [byteTokens addObject: [NSString stringWithFormat: @"\\x%@", token]];
+    }
+    
+    NSString *joined = [byteTokens componentsJoinedByString: @""];
+    return [NSString stringWithFormat:@"b\"%@\"", joined];
 }
 
 -(void)renderCurrentInstructions
@@ -129,6 +148,9 @@
             break;
         case ExportFormatOptionsCArrayDecimal:
             self.resultTextView.string = [self formattedDecimalCArrayFromTokens: tokens];
+            break;
+        case ExportFormatOptionsPythonBytes:
+            self.resultTextView.string = [self formatttedPythonBytesFromTokens: tokens];
             break;
     }
 }
