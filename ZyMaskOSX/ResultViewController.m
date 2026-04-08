@@ -29,6 +29,7 @@
     [self.formatOptions setTarget:self];
     [self.formatOptions setAction:@selector(popUpSelectionChanged:)];
     _lastFormatOption = self.formatOptions.indexOfSelectedItem;
+    self.resultTextView.string = @"";
 }
 
 
@@ -57,6 +58,23 @@
             NSLog(@"ExportFormatOptionsCArrayDecimal");
             break;
     }
+}
+
+-(void)updateWithInstructions:(NSArray<ZyInstructionInfo *> *)instructions
+{
+    if (instructions.count == 0)
+    {
+        self.resultTextView.string = @"";
+        return;
+    }
+
+    NSMutableArray<NSString *> *maskedRows = [NSMutableArray arrayWithCapacity:instructions.count];
+    for (ZyInstructionInfo *info in instructions)
+    {
+        [maskedRows addObject:info.maskedOpcodes ?: @""];
+    }
+
+    self.resultTextView.string = [maskedRows componentsJoinedByString:@"\n"];
 }
 
 @end

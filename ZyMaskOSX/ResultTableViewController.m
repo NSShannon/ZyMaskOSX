@@ -57,27 +57,17 @@
 }
 
 
-#pragma mark OpcodeInputDelegate
+#pragma mark Public API
 
-//- (void)didReceiveOpcodeString:(nonnull NSString *)opcodes options:(OpcodeMaskOptions)options
-//{
-//    //self.ogOpcodes = opcodes;
-//    NSError *error = nil;
-//    NSArray<ZyInstructionInfo *> *results = ZyMaskInstructionsFromHexString( opcodes, options, &error );
-//    
-//    if ( results == nil )
-//    {
-//        // oh boy...
-//    }
-//    
-//    self.instructions = results;
-//    
-//    [self.tableView reloadData];
-//}
-
--(void)didReceiveInstructions:(NSArray<ZyInstructionInfo *> *)instructions
+-(void)updateWithInstructions:(NSArray<ZyInstructionInfo *> * _Nullable)instructions
 {
-    
+    if (instructions == nil)
+    {
+        self.instructions = @[];
+        [self.tableView reloadData];
+        return;
+    }
+
     self.instructions = instructions;
     [self.tableView reloadData];
 }

@@ -7,17 +7,15 @@
         
 
 #import <Cocoa/Cocoa.h>
+#import "OpcodeInputDelegate.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MainSplitViewController : NSSplitViewController
+@interface MainSplitViewController : NSSplitViewController <OpcodeInputDelegate>
 
 
 @property (weak) IBOutlet NSSplitViewItem *opcodeSplitViewItem;
 @property (weak) IBOutlet NSSplitViewItem *resultSplitViewItem;
-
-
-
 
 @property (nonatomic) BOOL isBarCollapsed;
 

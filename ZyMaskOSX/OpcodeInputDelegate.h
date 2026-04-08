@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol OpcodeInputDelegate <NSObject>
 
--(void)didReceiveInstructions:(NSArray<ZyInstructionInfo*> *)instructions;
+-(void)didReceiveInstructions:(nullable NSArray<ZyInstructionInfo*> *)instructions;
 
 @end
 

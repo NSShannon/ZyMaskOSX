@@ -1139,7 +1139,7 @@
                                         <rect key="frame" x="0.0" y="0.0" width="434" height="24"/>
                                         <popUpButtonCell key="cell" type="push" title="hex string (unspaced)" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="0ZM-NI-GWQ" id="KBj-8m-kfR">
                                             <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="menu"/>
+                                            <font key="font" metaFont="message"/>
                                             <menu key="menu" id="SRa-O0-EOg">
                                                 <items>
                                                     <menuItem title="hex string (unspaced)" state="on" id="0ZM-NI-GWQ"/>
@@ -1175,6 +1175,7 @@
                     </customView>
                     <connections>
                         <outlet property="formatOptions" destination="7CK-Nu-2Of" id="IMu-Oc-y6y"/>
+                        <outlet property="resultTextView" destination="p2N-op-F6H" id="E8J-Fu-v8P"/>
                     </connections>
                 </viewController>
                 <customObject id="YM1-YV-85B" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>

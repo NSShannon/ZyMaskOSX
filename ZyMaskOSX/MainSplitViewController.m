@@ -24,16 +24,26 @@
     // Do view setup here.
     
     OpcodeViewController *opcodeVC = (OpcodeViewController *)self.opcodeSplitViewItem.viewController;
-    ResultSplitViewController *resultSplitVC = (ResultSplitViewController *)self.resultSplitViewItem.viewController;
-    ResultTableViewController *resultTableVC = (ResultTableViewController *)resultSplitVC.resultTableViewItem.viewController;
     
-    opcodeVC.delegate = resultTableVC;
+    opcodeVC.delegate = self;
 }
 
 - (void)hideOpcodeBar:(id)sender
 {
     self.isBarCollapsed = !self.isBarCollapsed;
     [[[[self splitViewItems] firstObject] animator] setCollapsed:self.isBarCollapsed];
+}
+
+#pragma mark OpcodeInputDelegate
+
+-(void)didReceiveInstructions:(NSArray<ZyInstructionInfo *> * _Nullable)instructions
+{
+    ResultSplitViewController *resultSplitVC = (ResultSplitViewController *)self.resultSplitViewItem.viewController;
+    ResultTableViewController *resultTableVC = (ResultTableViewController *)resultSplitVC.resultTableViewItem.viewController;
+    ResultViewController *resultVC = (ResultViewController *)resultSplitVC.resultOpcodesViewItem.viewController;
+
+    [resultTableVC updateWithInstructions:instructions];
+    [resultVC updateWithInstructions:instructions];
 }
 
 @end

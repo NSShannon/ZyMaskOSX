@@ -7,12 +7,11 @@
         
 
 #import <Cocoa/Cocoa.h>
-#import "OpcodeInputDelegate.h"
 #import "../ZyMask/ZyMaskBridge.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ResultTableViewController : NSViewController<NSTableViewDelegate, NSTableViewDataSource, OpcodeInputDelegate>
+@interface ResultTableViewController : NSViewController<NSTableViewDelegate, NSTableViewDataSource>
 
 @property (weak) IBOutlet NSTableView *tableView;
 //@property (nonatomic, strong) NSString *ogOpcodes;
@@ -21,6 +20,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @property (nonatomic, copy) NSArray<ZyInstructionInfo *> *instructions;
+
+-(void)updateWithInstructions:(nullable NSArray<ZyInstructionInfo *> *)instructions;
 
 @end
 
