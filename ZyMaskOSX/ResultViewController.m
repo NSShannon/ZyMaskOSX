@@ -16,10 +16,8 @@
 @implementation ResultViewController
 {
     ExportFormatOptions _lastFormatOption;
+    NSArray<ZyInstructionInfo *> *_currentInstructions;
 }
-
-
-
 
 
 - (void)viewDidLoad
@@ -30,6 +28,7 @@
     [self.formatOptions setAction:@selector(popUpSelectionChanged:)];
     _lastFormatOption = self.formatOptions.indexOfSelectedItem;
     self.resultTextView.string = @"";
+    _currentInstructions = @[];
 }
 
 
@@ -37,44 +36,101 @@
 -(void)popUpSelectionChanged:(NSPopUpButton *)sender
 {
     ExportFormatOptions currentFormat = sender.indexOfSelectedItem;
-    
-    if ( currentFormat == _lastFormatOption )
+    if (currentFormat == _lastFormatOption)
         return;
-    
+
     _lastFormatOption = currentFormat;
-    
-    switch(currentFormat)
-    {
-        case ExportFormatOptionsHexUnspaced:
-            NSLog(@"ExportFormatOptionsHexUnspaced");
-            break;
-        case ExportFormatOptionsHexSpaced:
-            NSLog(@"ExportFormatOptionsHexSpaced");
-            break;
-        case ExportFormatOptionsCArrayHex:
-            NSLog(@"ExportFormatOptionsCArrayHex");
-            break;
-        case ExportFormatOptionsCArrayDecimal:
-            NSLog(@"ExportFormatOptionsCArrayDecimal");
-            break;
-    }
+    [self renderCurrentInstructions];
 }
 
 -(void)updateWithInstructions:(NSArray<ZyInstructionInfo *> *)instructions
 {
-    if (instructions.count == 0)
+    _currentInstructions = instructions ?: @[];
+    [self renderCurrentInstructions];
+}
+
+#pragma mark Private Helpers
+
+-(NSArray<NSString *> *)maskedByteTokensFromInstructions:(NSArray<ZyInstructionInfo *> *)instructions
+{
+    NSMutableArray<NSString *> *tokens = [NSMutableArray array];
+    NSCharacterSet *separators = [NSCharacterSet whitespaceAndNewlineCharacterSet];
+
+    for (ZyInstructionInfo *info in instructions)
+    {
+        NSString *row = info.maskedOpcodes ?: @"";
+        NSArray<NSString *> *opbytes = [row componentsSeparatedByCharactersInSet:separators];
+        for (NSString *opbyte in opbytes)
+        {
+            if (opbyte.length > 0)
+                [tokens addObject:opbyte];
+        }
+    }
+
+    return tokens;
+}
+
+-(NSString *)formattedHexCArrayFromTokens:(NSArray<NSString *> *)tokens
+{
+    NSMutableArray<NSString *> *hexTokens = [NSMutableArray arrayWithCapacity: tokens.count];
+    for (NSString *token in tokens)
+    {
+        [hexTokens addObject:[NSString stringWithFormat: @"0x%@", token]];
+    }
+
+    NSString *joined = [hexTokens componentsJoinedByString: @", "];
+    NSMutableString *output = [NSMutableString stringWithString: @"unsigned char zymask_chars[] =\n{\n  "];
+    [output appendString: joined];
+    [output appendString: @"\n"];
+    [output appendString: @"};"];
+    return output;
+}
+
+-(NSString *)formattedDecimalCArrayFromTokens:(NSArray<NSString *> *)tokens
+{
+    NSMutableArray<NSString *> *decimalTokens = [NSMutableArray arrayWithCapacity: tokens.count];
+    for (NSString *token in tokens)
+    {
+        unsigned int value = 0;
+        NSScanner *scanner = [NSScanner scannerWithString:token];
+        if ([scanner scanHexInt:&value] && scanner.isAtEnd)
+            [decimalTokens addObject:[NSString stringWithFormat: @"%u", value]];
+        else
+            [decimalTokens addObject:@"??"];
+    }
+
+    NSString *joined = [decimalTokens componentsJoinedByString: @", "];
+    NSMutableString *output = [NSMutableString stringWithString: @"unsigned char zymask_chars[] =\n{\n  "];
+    [output appendString:joined];
+    [output appendString:@"\n"];
+    [output appendString:@"};"];
+    return output;
+}
+
+-(void)renderCurrentInstructions
+{
+    NSArray<NSString *> *tokens = [self maskedByteTokensFromInstructions: _currentInstructions];
+    if (tokens.count == 0)
     {
         self.resultTextView.string = @"";
         return;
     }
 
-    NSMutableArray<NSString *> *maskedRows = [NSMutableArray arrayWithCapacity:instructions.count];
-    for (ZyInstructionInfo *info in instructions)
+    switch (_lastFormatOption)
     {
-        [maskedRows addObject:info.maskedOpcodes ?: @""];
+        case ExportFormatOptionsHexUnspaced:
+            self.resultTextView.string = [tokens componentsJoinedByString: @""];
+            break;
+        case ExportFormatOptionsHexSpaced:
+            self.resultTextView.string = [tokens componentsJoinedByString: @" "];
+            break;
+        case ExportFormatOptionsCArrayHex:
+            self.resultTextView.string = [self formattedHexCArrayFromTokens: tokens];
+            break;
+        case ExportFormatOptionsCArrayDecimal:
+            self.resultTextView.string = [self formattedDecimalCArrayFromTokens: tokens];
+            break;
     }
-
-    self.resultTextView.string = [maskedRows componentsJoinedByString:@"\n"];
 }
 
 @end
