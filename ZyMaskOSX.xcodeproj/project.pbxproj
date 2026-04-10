@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FB587C7D2F88416B004D888D /* Highlighter in Frameworks */ = {isa = PBXBuildFile; productRef = FB587C7C2F88416B004D888D /* Highlighter */; };
 		FB884BA32F5CD84200DDCBF3 /* ZyMaskBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = FBCA7A862F5CC4960099193E /* ZyMaskBridge.mm */; };
 		FBCA7A7D2F5CBF120099193E /* ZyMask.cpp in Sources */ = {isa = PBXBuildFile; fileRef = FBCA7A7C2F5CBF120099193E /* ZyMask.cpp */; };
 		FBCA7A802F5CC07C0099193E /* libzymask_core.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FBCA7A7F2F5CC07C0099193E /* libzymask_core.a */; };
@@ -37,6 +38,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FBCA7A822F5CC0960099193E /* libZydis.a in Frameworks */,
+				FB587C7D2F88416B004D888D /* Highlighter in Frameworks */,
 				FBCA7A802F5CC07C0099193E /* libzymask_core.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -102,6 +104,7 @@
 			);
 			name = ZyMaskOSX;
 			packageProductDependencies = (
+				FB587C7C2F88416B004D888D /* Highlighter */,
 			);
 			productName = ZyMaskOSX;
 			productReference = FB3D3E9F2F3580A6009E6ACC /* ZyMaskOSX.app */;
@@ -130,6 +133,9 @@
 			);
 			mainGroup = FB3D3E962F3580A6009E6ACC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FB587C7B2F88416B004D888D /* XCRemoteSwiftPackageReference "HighlighterSwift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FB3D3EA02F3580A6009E6ACC /* Products */;
 			projectDirPath = "";
@@ -286,6 +292,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -312,6 +319,8 @@
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "ZyMaskOSX/ZyMaskOSX-Bridging-Header.h";
+				SWIFT_VERSION = 4.0;
 			};
 			name = Debug;
 		};
@@ -323,6 +332,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -349,6 +359,8 @@
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "ZyMaskOSX/ZyMaskOSX-Bridging-Header.h";
+				SWIFT_VERSION = 4.0;
 			};
 			name = Release;
 		};
@@ -374,6 +386,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FB587C7B2F88416B004D888D /* XCRemoteSwiftPackageReference "HighlighterSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/smittytone/HighlighterSwift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FB587C7C2F88416B004D888D /* Highlighter */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FB587C7B2F88416B004D888D /* XCRemoteSwiftPackageReference "HighlighterSwift" */;
+			productName = Highlighter;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FB3D3E972F3580A6009E6ACC /* Project object */;
 }

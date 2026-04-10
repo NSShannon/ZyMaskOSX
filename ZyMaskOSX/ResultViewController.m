@@ -153,6 +153,9 @@
             self.resultTextView.string = [self formatttedPythonBytesFromTokens: tokens];
             break;
     }
+    
+    self.resultTextView.font = [NSFont fontWithName:@"SFMono-Regular" size:13];
+    self.resultTextView.textColor = NSColor.textColor;
 }
 
 @end

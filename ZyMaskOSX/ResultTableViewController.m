@@ -7,8 +7,11 @@
         
 
 #import "ResultTableViewController.h"
+#import "ZyMaskOSX-Swift.h"
 
 @interface ResultTableViewController ()
+
+@property (nonatomic, strong) SyntaxHighlighter *highlighter;
 
 @end
 
@@ -21,6 +24,14 @@
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
     self.instructions = @[];
+    self.highlighter = [[SyntaxHighlighter alloc] init];
+    
+    NSAssert([self.view isKindOfClass:[SceneRootView class]], @"Root view is not SceneRootView - check storyboard for custom class");
+    SceneRootView *rootView = (SceneRootView *)self.view;
+    rootView.delegate = self;
+    
+    NSAppearanceName bestMatch = [self.view.effectiveAppearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]];
+    [self applyThemeForDarkMode:[bestMatch isEqualToString:NSAppearanceNameDarkAqua]];
 }
 
 #pragma mark NSDataSource
@@ -46,7 +57,9 @@
     }
     else if([identifier isEqualToString:@"InstructionColumn"])
     {
-        cellView.textField.stringValue = info.mnemonic;
+        NSAttributedString *highlighted = [self.highlighter highlight:info.mnemonic language:@"x86asm"];
+        cellView.textField.attributedStringValue = highlighted;
+        //cellView.textField.stringValue = info.mnemonic;
     }
     else if([identifier isEqualToString:@"MaskedColumn"])
     {
@@ -55,6 +68,23 @@
     
     return cellView;
 }
+
+
+#pragma mark SceneRootViewDelegate
+
+-(void)sceneRootViewDidChangeTheme:(BOOL)isDark
+{
+    [self applyThemeForDarkMode: isDark];
+}
+
+#pragma mark Helpers
+
+-(void)applyThemeForDarkMode:(BOOL)isDark
+ {
+     [self.highlighter setTheme: isDark ? @"dark" : @"default"];
+     //self.tableView.backgroundColor = self.highlighter.themeBackgroundColor ?: NSColor.controlBackgroundColor;
+     [self.tableView reloadData];
+ }
 
 
 #pragma mark Public API

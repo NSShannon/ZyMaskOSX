@@ -7,11 +7,12 @@
         
 
 #import <Cocoa/Cocoa.h>
+#import "SceneRootView.h"
 #import "../ZyMask/ZyMaskBridge.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ResultTableViewController : NSViewController<NSTableViewDelegate, NSTableViewDataSource>
+@interface ResultTableViewController : NSViewController<NSTableViewDelegate, NSTableViewDataSource, SceneRootViewDelegate>
 
 @property (weak) IBOutlet NSTableView *tableView;
 //@property (nonatomic, strong) NSString *ogOpcodes;
