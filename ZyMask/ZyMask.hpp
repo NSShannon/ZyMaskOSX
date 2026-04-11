@@ -32,6 +32,7 @@ namespace zymask
         Disp  = 1 << 3,
         REX   = 1 << 4,
         VEX   = 1 << 5,
+        EVEX  = 1 << 6,
     };
 
     inline MaskOptions operator|( MaskOptions a, MaskOptions b )

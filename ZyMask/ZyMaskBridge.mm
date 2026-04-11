@@ -107,7 +107,9 @@ static zymask::MaskOptions GetMaskOptions(OpcodeMaskOptions options)
         result = result | zymask::MaskOptions::REX;
     if (options & OpcodeMaskOptionVEX)
         result = result | zymask::MaskOptions::VEX;
-    
+    if (options & OpcodeMaskOptionEVEX)
+        result = result | zymask::MaskOptions::EVEX;
+
     return result;
 }
 

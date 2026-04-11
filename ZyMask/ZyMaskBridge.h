@@ -21,8 +21,8 @@ typedef NS_OPTIONS(NSUInteger, OpcodeMaskOptions)
     OpcodeMaskOptionImm         = 1 << 2,
     OpcodeMaskOptionDisp        = 1 << 3,
     OpcodeMaskOptionREX         = 1 << 4,
-    OpcodeMaskOptionVEX         = 1 << 5
-    //OpcodeMaskOptionEVEX        = 1 << 6,
+    OpcodeMaskOptionVEX         = 1 << 5,
+    OpcodeMaskOptionEVEX        = 1 << 6,
 };
 
 @interface ZyInstructionInfo : NSObject

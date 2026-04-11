@@ -47,6 +47,7 @@ namespace
         constexpr int modrm_size = 8;
         constexpr int sib_size = 8;
         constexpr int byte_size = 8;
+        constexpr int evex_size = 4;
 
         auto mark_range = [&]( const auto offset, const auto size_bits )
         {
@@ -61,8 +62,7 @@ namespace
 
         if ( HasFlag( opts, MaskOptions::ModRM ) && (instr.info.attributes & ZYDIS_ATTRIB_HAS_MODRM ) )
             mark_range( instr.info.raw.modrm.offset, modrm_size );
-        
-        
+
         if ( HasFlag( opts, MaskOptions::Disp ) )
             mark_range( instr.info.raw.disp.offset, instr.info.raw.disp.size );
 
@@ -71,6 +71,15 @@ namespace
             for ( const auto& imm : instr.info.raw.imm )
                 mark_range( imm.offset, imm.size );
         }
+
+        if ( HasFlag( opts, MaskOptions::REX ) && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_REX ) )
+            mark_range( instr.info.raw.rex.offset, byte_size );
+
+        if ( HasFlag( opts, MaskOptions::VEX ) && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_VEX ) )
+            mark_range( instr.info.raw.vex.offset, instr.info.raw.vex.size * byte_size );
+
+        if ( HasFlag( opts, MaskOptions::EVEX ) && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_EVEX ) )
+            mark_range( instr.info.raw.evex.offset, evex_size * byte_size );
 
 
         return FormatBytes( raw_bytes, byte_mask );

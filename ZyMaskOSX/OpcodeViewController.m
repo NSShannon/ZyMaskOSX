@@ -69,6 +69,9 @@
     
     if(self.vexCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionVEX;
+
+    if(self.evexCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionEVEX;
     
 
     
