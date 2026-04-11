@@ -95,7 +95,17 @@
     
     NSError *error = nil;
 
-    NSArray<ZyInstructionInfo *>  *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, options, &error);
+    NSArray<ZyInstructionInfo *> *results = ZyMaskInstructionsFromHexString(self.opcodeTextView.string, options, &error);
+
+    if (error)
+    {
+        NSAlert *alert = [[NSAlert alloc] init];
+        alert.messageText = @"Failed to parse opcodes";
+        alert.informativeText = error.localizedDescription;
+        [alert runModal];
+        return;
+    }
+
     [self.delegate didReceiveInstructions:results ?: @[]];
 }
 

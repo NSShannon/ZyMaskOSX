@@ -13,6 +13,15 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+FOUNDATION_EXPORT NSErrorDomain const ZyMaskErrorDomain;
+
+typedef NS_ENUM(NSInteger, ZyMaskErrorCode)
+{
+    ZyMaskErrorCodeEmptyInput     = 1,
+    ZyMaskErrorCodeOddLengthToken = 2,
+    ZyMaskErrorCodeInvalidHexByte = 3,
+};
+
 typedef NS_OPTIONS(NSUInteger, OpcodeMaskOptions)
 {
     OpcodeMaskOptionsNone       = 0,

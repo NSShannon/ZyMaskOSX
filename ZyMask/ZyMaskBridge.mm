@@ -10,6 +10,8 @@
 #include "ZyMask.hpp"
 
 
+NSErrorDomain const ZyMaskErrorDomain = @"ZyMaskErrorDomain";
+
 @implementation ZyInstructionInfo
 @end
 
@@ -19,19 +21,7 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
 {
     outBytes.clear();
     
-    if(input == nil || input.length == 0)
-    {
-        if(error)
-        {
-            *error = [NSError errorWithDomain:@"ZyMaskErrorDomain"
-                    code:69
-                    userInfo:@{NSLocalizedDescriptionKey:@"No opcode bytes provided"}];
-        }
-        
-        return NO;
-    }
-    
-    NSArray<NSString *> *tokens = [input componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    NSArray<NSString *> *tokens = input ? [input componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] : @[];
     
     for(NSString *token in tokens)
     {
@@ -43,8 +33,8 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
         {
             if(error)
             {
-                *error = [NSError errorWithDomain:@"ZyMaskErrorDomain"
-                        code:420
+                *error = [NSError errorWithDomain:ZyMaskErrorDomain
+                        code:ZyMaskErrorCodeOddLengthToken
                         userInfo:@{NSLocalizedDescriptionKey:@"Invalid opcode"}];
             }
             
@@ -61,8 +51,8 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
             {
                 if(error)
                 {
-                    *error = [NSError errorWithDomain:@"ZyMaskErrorDomain"
-                            code:1337
+                    *error = [NSError errorWithDomain:ZyMaskErrorDomain
+                            code:ZyMaskErrorCodeInvalidHexByte
                             userInfo:@{
                         NSLocalizedDescriptionKey:
                             [NSString stringWithFormat:@"Failed to parse hex byte %@", pair]
@@ -80,9 +70,9 @@ static BOOL ParseHexStringToBytes(NSString *input, std::vector<ZyanU8>& outBytes
     {
         if(error)
         {
-            *error = [NSError errorWithDomain:@"ZyMaskErrorDomain"
-                    code:42
-                                     userInfo:@{NSLocalizedDescriptionKey:@"No opcode detected"}];
+            *error = [NSError errorWithDomain:ZyMaskErrorDomain
+                    code:ZyMaskErrorCodeEmptyInput
+                                     userInfo:@{NSLocalizedDescriptionKey:@"No opcode bytes provided"}];
         }
         
         return NO;
