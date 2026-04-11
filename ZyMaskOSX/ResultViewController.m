@@ -51,6 +51,23 @@
 
 #pragma mark Private Helpers
 
+-(NSString *)formatCArrayBody:(NSArray<NSString *> *)tokens
+{
+    NSMutableString *output = [NSMutableString stringWithString:@"unsigned char zymask_chars[] =\n{\n"];
+    for (NSUInteger i = 0; i < tokens.count; i += 8)
+    {
+        NSUInteger end = MIN(i + 8, tokens.count);
+        NSArray *line = [tokens subarrayWithRange:NSMakeRange(i, end - i)];
+        [output appendString:@"  "];
+        [output appendString:[line componentsJoinedByString:@", "]];
+        if (end < tokens.count)
+            [output appendString:@",\n"];
+    }
+    [output appendString:@"\n};"];
+    return output;
+}
+
+
 -(NSArray<NSString *> *)maskedByteTokensFromInstructions:(NSArray<ZyInstructionInfo *> *)instructions
 {
     NSMutableArray<NSString *> *tokens = [NSMutableArray array];
@@ -81,12 +98,7 @@
             [hexTokens addObject:[NSString stringWithFormat: @"0x%@", token]];
     }
 
-    NSString *joined = [hexTokens componentsJoinedByString: @", "];
-    NSMutableString *output = [NSMutableString stringWithString: @"unsigned char zymask_chars[] =\n{\n  "];
-    [output appendString: joined];
-    [output appendString: @"\n"];
-    [output appendString: @"};"];
-    return output;
+    return [self formatCArrayBody:hexTokens];
 }
 
 -(NSString *)formattedDecimalCArrayFromTokens:(NSArray<NSString *> *)tokens
@@ -102,12 +114,7 @@
             [decimalTokens addObject:@"204"];
     }
 
-    NSString *joined = [decimalTokens componentsJoinedByString: @", "];
-    NSMutableString *output = [NSMutableString stringWithString: @"unsigned char zymask_chars[] =\n{\n  "];
-    [output appendString:joined];
-    [output appendString:@"\n"];
-    [output appendString:@"};"];
-    return output;
+    return [self formatCArrayBody:decimalTokens];
 }
 
 -(NSString *)formatttedPythonBytesFromTokens:(NSArray<NSString *> *)tokens
@@ -138,10 +145,10 @@
     switch (_lastFormatOption)
     {
         case ExportFormatOptionsHexUnspaced:
-            self.resultTextView.string = [tokens componentsJoinedByString: @""];
+            self.resultTextView.string = [tokens componentsJoinedByString:@""];
             break;
         case ExportFormatOptionsHexSpaced:
-            self.resultTextView.string = [tokens componentsJoinedByString: @" "];
+            self.resultTextView.string = [tokens componentsJoinedByString:@" "];
             break;
         case ExportFormatOptionsCArrayHex:
             self.resultTextView.string = [self formattedHexCArrayFromTokens: tokens];
@@ -157,5 +164,22 @@
     self.resultTextView.font = [NSFont fontWithName:@"SFMono-Regular" size:13];
     self.resultTextView.textColor = NSColor.textColor;
 }
+
+
+#pragma mark Defunct
+
+-(NSString *)joinTokens:(NSArray<NSString *> *)tokens separator:(NSString *)separator lineBreakAfter:(NSUInteger)count
+{
+   NSMutableString *output = [NSMutableString string];
+   for (NSUInteger i = 0; i < tokens.count; ++i)
+   {
+       if (i > 0 && i % count == 0)
+           [output appendString:@"\n"];
+       else if (i > 0) 
+           [output appendString:separator];
+       [output appendString:tokens[i]];
+   }
+   return output;
+} 
 
 @end

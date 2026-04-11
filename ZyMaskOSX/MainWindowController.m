@@ -23,11 +23,11 @@
 
 #pragma mark NSWindowDelegate
 
--(void)windowDidResize:(NSNotification *)notification
-{
-    NSWindow *resizedWindow = notification.object;
-    NSSize newSize = resizedWindow.frame.size;
-    [self.window setTitle:[NSString stringWithFormat:@"%.0fx%.0f", newSize.width, newSize.height]];
-}
+//-(void)windowDidResize:(NSNotification *)notification
+//{
+//    NSWindow *resizedWindow = notification.object;
+//    NSSize newSize = resizedWindow.frame.size;
+//    [self.window setTitle:[NSString stringWithFormat:@"%.0fx%.0f", newSize.width, newSize.height]];
+//}
 
 @end
