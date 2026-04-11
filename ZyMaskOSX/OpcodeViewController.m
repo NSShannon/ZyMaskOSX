@@ -72,9 +72,10 @@
 
     if(self.evexCheckBox.state == NSControlStateValueOn)
         options |= OpcodeMaskOptionEVEX;
-    
 
-    
+    if(self.legacyPrefixCheckBox.state == NSControlStateValueOn)
+        options |= OpcodeMaskOptionLegacyPrefix;
+
     if(options == OpcodeMaskOptionsNone)
     {
         NSAlert *alert = [[NSAlert alloc] init];

@@ -830,7 +830,7 @@
                                                         </button>
                                                         <button horizontalHuggingPriority="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cZ0-Mh-R6w">
                                                             <rect key="frame" x="199" y="0.0" width="79" height="16"/>
-                                                            <buttonCell key="cell" type="check" title="IDK" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="7xz-k1-yKa">
+                                                            <buttonCell key="cell" type="check" title="Legacy" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="7xz-k1-yKa">
                                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                                 <font key="font" metaFont="system"/>
                                                             </buttonCell>
@@ -922,6 +922,7 @@
                         <outlet property="dispCheckBox" destination="HJC-rj-B9g" id="CCh-yU-QwP"/>
                         <outlet property="evexCheckBox" destination="6AC-P9-iO3" id="eVX-ev-eVX"/>
                         <outlet property="immCheckBox" destination="w7X-bh-tA2" id="xSf-Qr-Lxl"/>
+                        <outlet property="legacyPrefixCheckBox" destination="cZ0-Mh-R6w" id="Lgc-Px-msk"/>
                         <outlet property="modrmCheckBox" destination="TtL-75-fOc" id="biW-Ff-B35"/>
                         <outlet property="opcodeTextView" destination="iLf-NZ-EUa" id="Zci-1j-Exl"/>
                         <outlet property="rexCheckBox" destination="ZA6-wK-gaI" id="JEL-xZ-S6W"/>
@@ -999,7 +1000,7 @@
                                                             <rect key="frame" x="18" y="0.0" width="118" height="24"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
-                                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="btJ-dw-obL">
+                                                                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="btJ-dw-obL">
                                                                     <rect key="frame" x="0.0" y="4" width="118" height="16"/>
                                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="A7A-bb-hzD">
@@ -1031,7 +1032,7 @@
                                                             <rect key="frame" x="153" y="0.0" width="146" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
-                                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SJy-lM-Vzd">
+                                                                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SJy-lM-Vzd">
                                                                     <rect key="frame" x="0.0" y="0.0" width="146" height="16"/>
                                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="bfq-PA-nGG">
@@ -1063,7 +1064,7 @@
                                                             <rect key="frame" x="316" y="0.0" width="115" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>
-                                                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4dp-Ik-eDn">
+                                                                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4dp-Ik-eDn">
                                                                     <rect key="frame" x="0.0" y="0.0" width="115" height="16"/>
                                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
                                                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Yby-jE-c97">

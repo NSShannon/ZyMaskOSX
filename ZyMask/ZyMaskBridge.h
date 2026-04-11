@@ -23,6 +23,7 @@ typedef NS_OPTIONS(NSUInteger, OpcodeMaskOptions)
     OpcodeMaskOptionREX         = 1 << 4,
     OpcodeMaskOptionVEX         = 1 << 5,
     OpcodeMaskOptionEVEX        = 1 << 6,
+    OpcodeMaskOptionLegacyPrefix = 1 << 7,
 };
 
 @interface ZyInstructionInfo : NSObject

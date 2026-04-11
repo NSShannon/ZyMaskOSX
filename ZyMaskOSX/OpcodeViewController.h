@@ -23,6 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak) IBOutlet NSButton *vexCheckBox;
 @property (weak) IBOutlet NSButton *evexCheckBox;
 @property (weak) IBOutlet NSButton *dispCheckBox;
+@property (weak) IBOutlet NSButton *legacyPrefixCheckBox;
 
 
 -(IBAction)maskOpcode:(id)sender;

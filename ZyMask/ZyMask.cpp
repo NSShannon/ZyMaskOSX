@@ -81,6 +81,34 @@ namespace
         if ( HasFlag( opts, MaskOptions::EVEX ) && ( instr.info.attributes & ZYDIS_ATTRIB_HAS_EVEX ) )
             mark_range( instr.info.raw.evex.offset, evex_size * byte_size );
 
+        if ( HasFlag( opts, MaskOptions::LegacyPrefix ) )
+        {
+            //  4 legacy prefix groups:
+            //   segment:      26 2E 36 3E 64 65
+            //   lock/rep:     F0 F2 F3
+            //   operand size: 66
+            //   address size: 67
+            constexpr ZyanU8 legacy_prefix_values[] =
+            {
+                0x26, 0x2E, 0x36, 0x3E, 0x64, 0x65,
+                0xF0, 0xF2, 0xF3,
+                0x66,
+                0x67,
+            };
+
+            for ( ZyanU8 i = 0; i < instr.info.raw.prefix_count; ++i )
+            {
+                const ZyanU8 val = instr.info.raw.prefixes[i].value;
+                for ( const auto pfx : legacy_prefix_values )
+                {
+                    if ( val == pfx )
+                    {
+                        mark_range( i, byte_size );
+                        break;
+                    }
+                }
+            }
+        }
 
         return FormatBytes( raw_bytes, byte_mask );
     }

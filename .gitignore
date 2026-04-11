@@ -8,3 +8,5 @@ build/.cmake/api/v1/query/client-vscode/
 build/.cmake/api/v1/reply/
 
 build/
+
+.cache/clangd/index/

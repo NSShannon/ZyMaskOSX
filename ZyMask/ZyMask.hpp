@@ -31,8 +31,9 @@ namespace zymask
         Imm   = 1 << 2,
         Disp  = 1 << 3,
         REX   = 1 << 4,
-        VEX   = 1 << 5,
-        EVEX  = 1 << 6,
+        VEX          = 1 << 5,
+        EVEX         = 1 << 6,
+        LegacyPrefix = 1 << 7,
     };
 
     inline MaskOptions operator|( MaskOptions a, MaskOptions b )
