@@ -31,19 +31,27 @@
 
 #pragma mark NSTextViewDelegate
 
-// TODO: maybe alert the user when an invalid input is given
-// TODO: accept CSV i.e  0x67, 0x8b, 0x43, 0x10, 
+// TODO: accept CSV i.e  0x67, 0x8b, 0x43, 0x10,
 -(BOOL)textView:(NSTextView *)textView shouldChangeTextInRange:(NSRange)affectedCharRange replacementString:(NSString *)replacementString
 {
     if (!replacementString)
         return YES;
-    
+
     NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789ABCDEFabcdef \n"];
     NSCharacterSet *notAllowed = [allowed invertedSet];
-    
+
     NSRange range = [replacementString rangeOfCharacterFromSet:notAllowed];
-    
-    return range.location == NSNotFound;
+    BOOL valid = range.location == NSNotFound;
+
+    if (!valid && replacementString.length > 1)
+    {
+        NSAlert *alert = [[NSAlert alloc] init];
+        alert.messageText = @"Invalid characters in clipboard";
+        alert.informativeText = @"Only hex digits, spaces, and newlines are accepted";
+        [alert runModal];
+    }
+
+    return valid;
 }
 
 -(void)maskOpcode:(id)sender
