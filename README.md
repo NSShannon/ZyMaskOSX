@@ -36,6 +36,11 @@ i'm using **CMake** to build the Zydis and core libraries and **Xcode** to compi
 open ZyMaskOSX.xcodeproj
 ```
 
+## Download
+
+ZyMask can be downloaded from the [releases](https://github.com/NSShannon/ZyMaskOSX/releases) page
+
+
 ## Screenshots
 
 ![](images/0.png)
