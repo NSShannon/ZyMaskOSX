@@ -117,7 +117,7 @@
     return [self formatCArrayBody:decimalTokens];
 }
 
--(NSString *)formatttedPythonBytesFromTokens:(NSArray<NSString *> *)tokens
+-(NSString *)formattedPythonBytesFromTokens:(NSArray<NSString *> *)tokens
 {
     NSMutableArray<NSString *> *byteTokens = [NSMutableArray arrayWithCapacity:tokens.count];
     
@@ -157,7 +157,7 @@
             self.resultTextView.string = [self formattedDecimalCArrayFromTokens: tokens];
             break;
         case ExportFormatOptionsPythonBytes:
-            self.resultTextView.string = [self formatttedPythonBytesFromTokens: tokens];
+            self.resultTextView.string = [self formattedPythonBytesFromTokens: tokens];
             break;
     }
     
@@ -180,6 +180,6 @@
        [output appendString:tokens[i]];
    }
    return output;
-} 
+}
 
 @end
