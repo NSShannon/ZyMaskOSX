@@ -26,7 +26,7 @@ i'm using **CMake** to build the Zydis and core libraries and **Xcode** to compi
 1. Build the libraries
 
 ```c
- cmake -S . -B build-cmake
+ cmake -S . -B build-cmake -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
  cmake --build build-cmake
 ```
 
