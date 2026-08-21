@@ -19,7 +19,7 @@
 {
     [super viewDidLoad];
     self.opcodeTextView.delegate = self;
-    NSFont *monoFont = [NSFont fontWithName:@"SFMono-Regular" size:13];
+    NSFont *monoFont = [NSFont monospacedSystemFontOfSize:13 weight:NSFontWeightRegular];
     self.opcodeTextView.font = monoFont;
     self.opcodeTextView.textColor = NSColor.textColor;
     self.opcodeTextView.typingAttributes =

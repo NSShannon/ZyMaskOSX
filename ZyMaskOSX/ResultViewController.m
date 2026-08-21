@@ -187,7 +187,7 @@
             break;
     }
     
-    self.resultTextView.font = [NSFont fontWithName:@"SFMono-Regular" size:13];
+    self.resultTextView.font = [NSFont monospacedSystemFontOfSize:13 weight:NSFontWeightRegular];
     self.resultTextView.textColor = NSColor.textColor;
 }
 
