@@ -534,6 +534,7 @@
                                                     <menuItem title="C unsigned char array (hex)" tag="2" id="Svi-gt-qqp"/>
                                                     <menuItem title="C unsigned char array (decimal)" tag="3" id="3SJ-fA-lfL"/>
                                                     <menuItem title="python bytes literal" tag="4" id="ClP-wV-DcK" userLabel="python bytes literal"/>
+                                                    <menuItem title="hex string (collapsed wildcards)" tag="5" id="fQ2-Yb-8pW" userLabel="hex string (collapsed wildcards)"/>
                                                 </items>
                                             </menu>
                                         </popUpButtonCell>

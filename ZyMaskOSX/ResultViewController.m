@@ -133,6 +133,29 @@
     return [NSString stringWithFormat:@"b\"%@\"", joined];
 }
 
+-(NSString *)collapsedWildcardsStringFromTokens:(NSArray<NSString *> *)tokens
+{
+    NSMutableArray<NSString *> *parts = [NSMutableArray array];
+    NSUInteger i = 0;
+    while (i < tokens.count)
+    {
+        if ([tokens[i] isEqualToString:@"??"])
+        {
+            NSUInteger runStart = i;
+            while (i < tokens.count && [tokens[i] isEqualToString:@"??"])
+                i++;
+            [parts addObject:[NSString stringWithFormat:@"[%lu]", (unsigned long)(i - runStart)]];
+        }
+        else
+        {
+            [parts addObject:tokens[i]];
+            i++;
+        }
+    }
+
+    return [parts componentsJoinedByString:@" "];
+}
+
 -(void)renderCurrentInstructions
 {
     NSArray<NSString *> *tokens = [self maskedByteTokensFromInstructions: _currentInstructions];
@@ -158,6 +181,9 @@
             break;
         case ExportFormatOptionsPythonBytes:
             self.resultTextView.string = [self formattedPythonBytesFromTokens: tokens];
+            break;
+        case ExportFormatOptionsHexCollapsedWildcards:
+            self.resultTextView.string = [self collapsedWildcardsStringFromTokens: tokens];
             break;
     }
     
