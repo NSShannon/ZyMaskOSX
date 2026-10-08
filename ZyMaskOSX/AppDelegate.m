@@ -7,13 +7,23 @@
         
 
 #import "AppDelegate.h"
+#import "AboutWindowController.h"
 
 @interface AppDelegate ()
 
+@property (nonatomic, strong) AboutWindowController *aboutWindowController;
 
 @end
 
 @implementation AppDelegate
+
+-(IBAction)showAboutWindow:(id)sender
+{
+    if (!self.aboutWindowController)
+        self.aboutWindowController = [[AboutWindowController alloc] init];
+
+    [self.aboutWindowController showWindow:sender];
+}
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {

@@ -10,6 +10,7 @@
 
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 
+-(IBAction)showAboutWindow:(id)sender;
 
 @end
 
