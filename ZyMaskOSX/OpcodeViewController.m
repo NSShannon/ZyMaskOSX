@@ -27,6 +27,13 @@
         NSFontAttributeName: monoFont,
         NSForegroundColorAttributeName: NSColor.textColor
     };
+
+    [self restoreCheckBoxStates];
+}
+
+-(void)checkBoxToggled:(NSButton *)sender
+{
+    [self saveCheckBoxStates];
 }
 
 #pragma mark NSTextViewDelegate
@@ -122,6 +129,40 @@
 
 
 #pragma mark Private Helpers
+
+-(NSDictionary<NSString *, NSButton *> *)checkBoxesByDefaultsKey
+{
+    return @{
+        @"MaskSIB": self.sibCheckBox,
+        @"MaskModRM": self.modrmCheckBox,
+        @"MaskImm": self.immCheckBox,
+        @"MaskDisp": self.dispCheckBox,
+        @"MaskREX": self.rexCheckBox,
+        @"MaskVEX": self.vexCheckBox,
+        @"MaskEVEX": self.evexCheckBox,
+        @"MaskLegacyPrefix": self.legacyPrefixCheckBox,
+    };
+}
+
+-(void)saveCheckBoxStates
+{
+    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    [[self checkBoxesByDefaultsKey] enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSButton *checkBox, BOOL *stop) {
+        [defaults setBool:checkBox.state == NSControlStateValueOn forKey:key];
+    }];
+}
+
+-(void)restoreCheckBoxStates
+{
+    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    [[self checkBoxesByDefaultsKey] enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSButton *checkBox, BOOL *stop) {
+        if ([defaults objectForKey:key])
+            checkBox.state = [defaults boolForKey:key] ? NSControlStateValueOn : NSControlStateValueOff;
+
+        checkBox.target = self;
+        checkBox.action = @selector(checkBoxToggled:);
+    }];
+}
 
 -(BOOL)isValidHexInput:(NSString *)text
 {
