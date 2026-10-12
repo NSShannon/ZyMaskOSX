@@ -156,6 +156,29 @@
     return [parts componentsJoinedByString:@" "];
 }
 
+-(NSString *)idaPatternFromTokens:(NSArray<NSString *> *)tokens
+{
+    NSMutableArray<NSString *> *idaTokens = [NSMutableArray arrayWithCapacity:tokens.count];
+    for (NSString *token in tokens)
+        [idaTokens addObject:[token isEqualToString:@"??"] ? @"?" : token];
+
+    return [idaTokens componentsJoinedByString:@" "];
+}
+
+-(NSString *)byteArrayWithMaskFromTokens:(NSArray<NSString *> *)tokens
+{
+    NSMutableString *pattern = [NSMutableString string];
+    NSMutableString *mask = [NSMutableString string];
+    for (NSString *token in tokens)
+    {
+        BOOL wildcard = [token isEqualToString:@"??"];
+        [pattern appendFormat:@"\\x%@", wildcard ? @"00" : token];
+        [mask appendString:wildcard ? @"?" : @"x"];
+    }
+
+    return [NSString stringWithFormat:@"const char *pattern = \"%@\";\nconst char *mask = \"%@\";", pattern, mask];
+}
+
 -(void)renderCurrentInstructions
 {
     NSArray<NSString *> *tokens = [self maskedByteTokensFromInstructions: _currentInstructions];
@@ -184,6 +207,12 @@
             break;
         case ExportFormatOptionsHexCollapsedWildcards:
             self.resultTextView.string = [self collapsedWildcardsStringFromTokens: tokens];
+            break;
+        case ExportFormatOptionsIDAPattern:
+            self.resultTextView.string = [self idaPatternFromTokens: tokens];
+            break;
+        case ExportFormatOptionsByteArrayWithMask:
+            self.resultTextView.string = [self byteArrayWithMaskFromTokens: tokens];
             break;
     }
     

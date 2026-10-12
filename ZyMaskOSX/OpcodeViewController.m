@@ -31,27 +31,38 @@
 
 #pragma mark NSTextViewDelegate
 
-// TODO: accept CSV i.e  0x67, 0x8b, 0x43, 0x10,
 -(BOOL)textView:(NSTextView *)textView shouldChangeTextInRange:(NSRange)affectedCharRange replacementString:(NSString *)replacementString
 {
     if (!replacementString)
         return YES;
 
-    NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789ABCDEFabcdef \n"];
-    NSCharacterSet *notAllowed = [allowed invertedSet];
+    if ([self isValidHexInput:replacementString])
+        return YES;
 
-    NSRange range = [replacementString rangeOfCharacterFromSet:notAllowed];
-    BOOL valid = range.location == NSNotFound;
+    //
+    // invalid typing
+    //
+    if (replacementString.length <= 1)
+        return NO;
 
-    if (!valid && replacementString.length > 1)
+    NSString *normalized = [self normalizedHexFromPastedText:replacementString];
+    if (normalized)
     {
-        NSAlert *alert = [[NSAlert alloc] init];
-        alert.messageText = @"Invalid characters in clipboard";
-        alert.informativeText = @"Only hex digits, spaces, and newlines are accepted";
-        [alert runModal];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [textView insertText:normalized replacementRange:affectedCharRange];
+        });
+        //
+        // gotta reject the original paste
+        //
+        return NO;
     }
 
-    return valid;
+    NSAlert *alert = [[NSAlert alloc] init];
+    alert.messageText = @"Invalid characters in clipboard";
+    alert.informativeText = @"Accepted formats: raw hex (48 8B 05), 0x-prefixed lists (0x48, 0x8B), and \\x escapes (\\x48\\x8B)";
+    [alert runModal];
+
+    return NO;
 }
 
 -(void)maskOpcode:(id)sender
@@ -111,6 +122,40 @@
 
 
 #pragma mark Private Helpers
+
+-(BOOL)isValidHexInput:(NSString *)text
+{
+    NSCharacterSet *notAllowed = [[NSCharacterSet characterSetWithCharactersInString:@"0123456789ABCDEFabcdef \n"] invertedSet];
+    return [text rangeOfCharacterFromSet:notAllowed].location == NSNotFound;
+}
+
+-(nullable NSString *)normalizedHexFromPastedText:(NSString *)text
+{
+    //
+    // (?![0-9A-Fa-f]) next char CANNOT be hex
+    //
+    NSRegularExpression *prefixedByte = [NSRegularExpression regularExpressionWithPattern:@"(?:0[xX]|\\\\x)([0-9A-Fa-f]{1,2})(?![0-9A-Fa-f])" options:0 error:nil];
+    NSArray<NSTextCheckingResult *> *matches = [prefixedByte matchesInString:text options:0 range:NSMakeRange(0, text.length)];
+
+    NSString *normalized = nil;
+    if (matches.count > 0)
+    {
+        NSMutableArray<NSString *> *bytes = [NSMutableArray arrayWithCapacity:matches.count];
+        for (NSTextCheckingResult *match in matches)
+        {
+            NSString *byte = [text substringWithRange:[match rangeAtIndex:1]];
+            [bytes addObject:byte.length == 1 ? [@"0" stringByAppendingString:byte] : byte];
+        }
+        normalized = [bytes componentsJoinedByString:@" "];
+    }
+    else
+    {
+        NSCharacterSet *separators = [NSCharacterSet characterSetWithCharactersInString:@",;\t\r"];
+        normalized = [[text componentsSeparatedByCharactersInSet:separators] componentsJoinedByString:@" "];
+    }
+
+    return [self isValidHexInput:normalized] ? normalized : nil;
+}
 
 
 

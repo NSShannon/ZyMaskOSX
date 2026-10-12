@@ -18,7 +18,9 @@ typedef NS_ENUM(NSUInteger, ExportFormatOptions)
     ExportFormatOptionsCArrayHex,
     ExportFormatOptionsCArrayDecimal,
     ExportFormatOptionsPythonBytes,
-    ExportFormatOptionsHexCollapsedWildcards
+    ExportFormatOptionsHexCollapsedWildcards,
+    ExportFormatOptionsIDAPattern,
+    ExportFormatOptionsByteArrayWithMask
 };
 
 #endif /* Constants_h */
