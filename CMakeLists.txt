@@ -16,6 +16,8 @@ add_subdirectory(deps/zydis)
 # ZyMask core library
 add_library(zymask_core STATIC
     ZyMask/ZyMask.cpp
+    ZyMask/MachO.cpp
+    ZyMask/PatternScan.cpp
 )
 
 target_include_directories(zymask_core PUBLIC

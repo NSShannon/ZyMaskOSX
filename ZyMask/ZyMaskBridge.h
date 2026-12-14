@@ -20,6 +20,8 @@ typedef NS_ENUM(NSInteger, ZyMaskErrorCode)
     ZyMaskErrorCodeEmptyInput     = 1,
     ZyMaskErrorCodeOddLengthToken = 2,
     ZyMaskErrorCodeInvalidHexByte = 3,
+    ZyMaskErrorCodeInvalidBinary  = 4,
+    ZyMaskErrorCodeInvalidPattern = 5,
 };
 
 typedef NS_OPTIONS(NSUInteger, OpcodeMaskOptions)
@@ -44,7 +46,32 @@ typedef NS_OPTIONS(NSUInteger, OpcodeMaskOptions)
 @end
 
 
+@interface ZyScanResult : NSObject
+
+@property (nonatomic, copy) NSArray<NSNumber *> *addresses;
+@property (nonatomic) BOOL truncated;
+
+@end
+
+@interface ZyBinaryImage : NSObject
+
+@property (nonatomic, readonly) NSURL *url;
+@property (nonatomic, readonly) NSArray<NSString *> *architectures;
+
++(nullable instancetype)imageWithURL:(NSURL *)url error:(NSError **)error;
+
+-(nullable ZyScanResult *)scanPattern:(NSArray<NSString *> *)tokens
+                     architectureIndex:(NSUInteger)architectureIndex
+                              codeOnly:(BOOL)codeOnly
+                            maxMatches:(NSUInteger)maxMatches
+                                 error:(NSError **)error;
+
+@end
+
+
 FOUNDATION_EXPORT NSArray<ZyInstructionInfo *> * _Nullable ZyMaskInstructionsFromHexString(NSString *input, OpcodeMaskOptions options, NSError **error);
+
+FOUNDATION_EXPORT NSArray<NSString *> *ZyMaskedByteTokens(NSArray<ZyInstructionInfo *> *instructions);
 
 NS_ASSUME_NONNULL_END
 

@@ -11,6 +11,7 @@
 #import "ResultTableViewController.h"
 #import "ResultSplitViewController.h"
 #import "ResultViewController.h"
+#import "BinaryScanViewController.h"
 
 @interface MainSplitViewController ()
 
@@ -34,16 +35,29 @@
     [[[[self splitViewItems] firstObject] animator] setCollapsed:self.isBarCollapsed];
 }
 
+-(void)openBinary:(id)sender
+{
+    [self.scanViewController openBinary:sender];
+}
+
 #pragma mark OpcodeInputDelegate
 
 -(void)didReceiveInstructions:(NSArray<ZyInstructionInfo *> * _Nullable)instructions
 {
     ResultSplitViewController *resultSplitVC = (ResultSplitViewController *)self.resultSplitViewItem.viewController;
     ResultTableViewController *resultTableVC = (ResultTableViewController *)resultSplitVC.resultTableViewItem.viewController;
-    ResultViewController *resultVC = (ResultViewController *)resultSplitVC.resultOpcodesViewItem.viewController;
 
     [resultTableVC updateWithInstructions:instructions];
-    [resultVC updateWithInstructions:instructions];
+    [[self resultViewController] updateWithInstructions:instructions];
+    [self.scanViewController updateWithInstructions:instructions];
+}
+
+#pragma mark Private Helpers
+
+-(ResultViewController *)resultViewController
+{
+    ResultSplitViewController *resultSplitVC = (ResultSplitViewController *)self.resultSplitViewItem.viewController;
+    return (ResultViewController *)resultSplitVC.resultOpcodesViewItem.viewController;
 }
 
 @end

@@ -52,6 +52,24 @@
                                     </items>
                                 </menu>
                             </menuItem>
+                            <menuItem title="File" id="FiL-Mn-1aA">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="File" id="FiL-Sm-2bB">
+                                    <items>
+                                        <menuItem title="Open Binary…" keyEquivalent="o" id="FiL-Op-3cC">
+                                            <connections>
+                                                <action selector="openBinary:" target="Ady-hI-5gd" id="FiL-Ac-4dD"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="FiL-Sp-7gG"/>
+                                        <menuItem title="Close Window" keyEquivalent="w" id="FiL-Cl-5eE">
+                                            <connections>
+                                                <action selector="performClose:" target="Ady-hI-5gd" id="FiL-Ca-6fF"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
                             <menuItem title="Edit" id="5QF-Oa-p0T">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <menu key="submenu" title="Edit" id="W48-6f-4Dl">

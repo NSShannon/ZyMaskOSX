@@ -68,25 +68,6 @@
 }
 
 
--(NSArray<NSString *> *)maskedByteTokensFromInstructions:(NSArray<ZyInstructionInfo *> *)instructions
-{
-    NSMutableArray<NSString *> *tokens = [NSMutableArray array];
-    NSCharacterSet *separators = [NSCharacterSet whitespaceAndNewlineCharacterSet];
-
-    for (ZyInstructionInfo *info in instructions)
-    {
-        NSString *row = info.maskedOpcodes ?: @"";
-        NSArray<NSString *> *opbytes = [row componentsSeparatedByCharactersInSet:separators];
-        for (NSString *opbyte in opbytes)
-        {
-            if (opbyte.length > 0)
-                [tokens addObject:opbyte];
-        }
-    }
-
-    return tokens;
-}
-
 -(NSString *)formattedHexCArrayFromTokens:(NSArray<NSString *> *)tokens
 {
     NSMutableArray<NSString *> *hexTokens = [NSMutableArray arrayWithCapacity: tokens.count];
@@ -181,7 +162,7 @@
 
 -(void)renderCurrentInstructions
 {
-    NSArray<NSString *> *tokens = [self maskedByteTokensFromInstructions: _currentInstructions];
+    NSArray<NSString *> *tokens = ZyMaskedByteTokens(_currentInstructions);
     if (tokens.count == 0)
     {
         self.resultTextView.string = @"";
