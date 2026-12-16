@@ -43,7 +43,13 @@ ZyMask can be downloaded from the [releases](https://github.com/NSShannon/ZyMask
 
 ## Screenshots
 
-![](images/0.png)
+<img src="images/0.png" alt="Screenshot" width="200"/>
+
 ![](images/1.png)
 ![](images/2.png)
 ![](images/3.png)
+
+## Thanks to 
+
+- [zydis](https://zydis.re)
+- Daax for the [intel manual](https://revers.engineering/x86/)
