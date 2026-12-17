@@ -26,8 +26,11 @@ i'm using **CMake** to build the Zydis and core libraries and **Xcode** to compi
 1. Build the libraries
 
 ```c
- cmake -S . -B build-cmake -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
- cmake --build build-cmake
+  git clone https://github.com/<owner>/ZyMaskOSX.git
+  cd ZyMaskOSX
+  git submodule update --init --recursive
+  cmake -S . -B build-cmake -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+  cmake --build build-cmake
 ```
 
 2. Open and build the Xcode project
